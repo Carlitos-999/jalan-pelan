@@ -28,3 +28,10 @@ TRANSPORTASI ANTAR TITIK DAN CUACA (versi terbaru)
 - Pilih tanggal mulai di itinerary untuk memuat prakiraan cuaca 16 hari (Open-Meteo, gratis). Prakiraan disimpan dan tetap tampil offline.
 - "Sesuaikan cuaca" mengatur ulang urutan tempat (yang tidak dikunci) agar tempat outdoor menghindari jam hujan.
 - Update: unggah ulang index.html dan sw.js ke GitHub, lalu buka aplikasi dua kali saat ada sinyal.
+
+CADANGAN, TANDAI TUTUP, SINGGAH, WAKTU KOSONG (versi terbaru)
+- Perbarui area di tab Area (sekali, saat ada sinyal) agar data kafe, taman, mal, spa, dan museum ikut tersimpan.
+- Di tiap kartu tempat: "Cadangan" (lihat pilihan sekitar) dan "Tutup" (tandai tutup lalu ganti).
+- Tutup bisa: Hari ini, Perjalanan ini (kedaluwarsa sehari setelah perjalanan jika ada tanggal mulai), atau Permanen. Daftar dan tombol Batalkan ada di bawah itinerary.
+- "Waktu kosong" (tombol atas) menampilkan tempat yang muat dalam 30-120 menit dari lokasi Anda. Jika tiba lebih awal dari jam buka, muncul tombol "Isi waktu".
+- Singgah tidak dihitung ke batas 3 titik utama per hari.
