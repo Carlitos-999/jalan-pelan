@@ -22,3 +22,9 @@ FITUR UNDUH AREA (tab "Area")
 - Ekspor cadangan menyimpan area dan itinerary ke satu file .json. Impor memulihkannya.
 - Jam buka dari OpenStreetMap sering kosong. Tempat tanpa jam diberi perkiraan 09.00-17.00.
 - Gunakan secukupnya: server gratis OpenStreetMap punya batas pemakaian wajar.
+
+TRANSPORTASI ANTAR TITIK DAN CUACA (versi terbaru)
+- Ketuk baris "18 mnt, Gojek/Grab motor" di antara dua tempat untuk melihat semua moda, waktu, perkiraan biaya, dan tautan rute Google Maps.
+- Pilih tanggal mulai di itinerary untuk memuat prakiraan cuaca 16 hari (Open-Meteo, gratis). Prakiraan disimpan dan tetap tampil offline.
+- "Sesuaikan cuaca" mengatur ulang urutan tempat (yang tidak dikunci) agar tempat outdoor menghindari jam hujan.
+- Update: unggah ulang index.html dan sw.js ke GitHub, lalu buka aplikasi dua kali saat ada sinyal.
