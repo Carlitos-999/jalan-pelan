@@ -5,13 +5,301 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e7f78"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
+<style>:root{--ink:#14302e;--mut:#5b7370;--bg:#eaf2f0;--card:#fff;--sea:#1e7f78;--seaT:#d5ebe8;--sun:#f0b429;--warn:#fff1cf;--warnT:#6b4a00;--line:#d2e0dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e3f0ee;--mut:#93aca8;--bg:#0e1b1a;--card:#162826;--sea:#4cc3b8;--seaT:#1b3a37;--warn:#3a2f10;--warnT:#f5d98a;--line:#24413e;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e3f0ee;--mut:#93aca8;--bg:#0e1b1a;--card:#162826;--sea:#4cc3b8;--seaT:#1b3a37;--warn:#3a2f10;--warnT:#f5d98a;--line:#24413e;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:84px}
+#app{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:26px;font-weight:800;margin:4px 0 12px;letter-spacing:-.5px}
+button,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
+button.pri{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.pri{color:#0e1b1a}}
+select{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.mut{color:var(--mut);font-size:14px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.dh h2{font-size:21px;margin:0;font-weight:800}
+.st{display:grid;grid-template-columns:52px 1fr;gap:8px;margin-bottom:6px}
+.tm{font-weight:800;color:var(--sea);padding-top:12px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cd b{font-size:17px}.pinned{border-left:5px solid var(--sun)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--seaT);border-radius:20px;padding:1px 10px;font-size:13px}
+.tip{font-size:14px;color:var(--mut)}
+.ac{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.ac button{min-height:36px;padding:0 10px}
+.tr{margin:0 0 6px 60px;font-size:14px;color:var(--mut);border-left:2px dashed var(--line);padding:2px 0 2px 12px}
+.lunch{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--seaT);font-size:14px}
+.warn{background:var(--warn);color:var(--warnT);border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;font-weight:600;color:var(--mut)}nav button.on{color:var(--sea)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:456px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+#toast button{background:none;border:0;color:var(--sun);font-weight:800}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}
+#sheet>div{background:var(--bg);width:100%;max-width:480px;margin:auto;max-height:78%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.pl{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--sea)}
+ul{padding-left:18px}li{margin:6px 0}
+.loc{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+details.tx{margin-top:8px;font-size:14px}.tx summary{cursor:pointer;color:var(--sea);font-weight:600}.tx table{width:100%;border-collapse:collapse;margin:6px 0}.tx td{padding:3px 0;border-bottom:1px solid var(--line)}.tx td:last-child{text-align:right}.tx a{color:var(--sea);font-weight:600}
+input[type=text]{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;margin:8px 0}
+.rain{background:var(--warn);color:var(--warnT)}input[type=date]{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.fl button{min-height:34px;padding:0 10px}.fl .on{background:var(--sea);border-color:var(--sea);color:#fff}
+</style></head><body>
 <div id="app"></div><div id="msg"></div><div id="sheetbox"></div>
 <nav id="nav"></nav>
-<script src="js/state.js"></script>
-<script src="js/data.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/weather.js"></script>
-<script src="js/areas.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/main.js"></script></body></html>
+<script>/* Status global aplikasi dan penyimpanan itinerary (localStorage). */
+var S={dest:"bali",days:[],tab:"i"},H=[],P,pos=null,toast=null,sheet=false,locSheet=false,MB=null,geoMsg="";
+function load(){P=D[S.dest].pl;B=D[S.dest].bk||[]}
+function save(){try{localStorage.setItem("jp1",JSON.stringify(S))}catch(e){}}
+function mut(fn,m){H.push(JSON.stringify(S.days));fn();save();toast=m||null;R()}
+function note(m){toast=m;R()}
+var swOK=false;
+var AK="jp_areas",busy=false,asr=null,amsg="",aqv="";
+var WX={},wmsg="",B=[],bp=null;
+var rad=15;
+
+/* Data bawaan: destinasi contoh (Bali, Kyoto), moda transportasi, nama hari. */
+var D={
+bali:{n:"Bali",c:[-8.69,115.17],sp:22,mode:"motor / Grab",info:{"Mata uang":"Rupiah (IDR)","Darurat":"112 (umum), 118 (ambulans)","Transport":"Grab dan Gojek (jemput terbatas di beberapa area), sewa motor perlu SIM internasional","Listrik":"Tipe C/F, 230V"},tips:["Tutup bahu dan lutut di pura, sarung biasanya dipinjamkan.","Bawa uang tunai kecil untuk parkir dan tiket.","Hindari Canggu–Seminyak sekitar jam 16–18, macet berat."],
+pl:[["Campuhan Ridge Walk","Ubud",-8.504,115.25,"alam",75,6,18,"Gratis",0,9,"Paling nyaman sebelum pukul 09.00."],
+["Sacred Monkey Forest","Ubud",-8.5188,115.2587,"alam",75,9,18,"Rp100rb",0,8,"Simpan makanan dan kacamata di tas."],
+["Pasar Seni dan Puri Ubud","Ubud",-8.5069,115.2625,"budaya",60,8,18,"Gratis",1,7,"Tawar dengan senyum, mulai dari separuh harga."],
+["Tegallalang Rice Terrace","Ubud",-8.4312,115.2793,"alam",90,8,18,"Rp15rb",0,9,"Ada ayunan berbayar, boleh dilewati."],
+["Tirta Empul","Tampaksiring",-8.4153,115.3153,"budaya",90,8,18,"Rp50rb",0,8,"Wajib berkain sarung jika ikut melukat."],
+["Pantai Sanur","Sanur",-8.69,115.262,"santai",90,6,20,"Gratis",0,7,"Jalur jalan kaki tepi pantai yang teduh."],
+["Seminyak Beach","Seminyak",-8.693,115.155,"pantai",120,6,22,"Gratis",2,8,"Sunset terbaik sekitar pukul 18.00."],
+["Echo Beach dan kafe Canggu","Canggu",-8.65,115.129,"santai",120,8,22,"Rp100rb makan",1,8,"Cocok untuk makan siang panjang."],
+["Pura Tanah Lot","Tabanan",-8.6212,115.0868,"budaya",90,7,19,"Rp75rb",2,9,"Datang sore, saat air surut bisa ke dasar pura."],
+["Jimbaran Seafood","Jimbaran",-8.792,115.162,"kuliner",90,16,22,"Rp250rb makan",2,7,"Tanya harga per kg sebelum memesan."],
+["Pantai Melasti","Ungasan",-8.847,115.163,"pantai",120,7,19,"Rp15rb",1,8,"Tebing putih dan air biru, bawa topi."],
+["Pura Uluwatu","Uluwatu",-8.8291,115.0849,"budaya",90,9,18,"Rp50rb",2,9,"Awas monyet; tari kecak mulai 18.00."]]},
+kyoto:{n:"Kyoto",c:[35.0116,135.7681],sp:15,mode:"bus / kereta",info:{"Mata uang":"Yen (JPY)","Darurat":"110 (polisi), 119 (ambulans)","Transport":"Bus kota, kereta JR/Hankyu, kartu IC (ICOCA/Suica)","Listrik":"Tipe A, 100V"},tips:["Tempat populer paling sepi sebelum pukul 08.00.","Bus kota sering penuh, kereta biasanya lebih andal.","Siapkan uang tunai, banyak kedai kecil tidak menerima kartu."],
+pl:[["Fushimi Inari","Fushimi",34.9671,135.7727,"budaya",90,6,22,"Gratis",0,10,"Naik separuh jalan saja sudah cukup indah."],
+["Tofuku-ji","Fushimi",34.9769,135.774,"budaya",60,9,16.5,"¥600",1,6,"Sepi dan cantik, dekat stasiun."],
+["Kiyomizu-dera","Higashiyama",34.9949,135.785,"budaya",90,6,18,"¥500",0,9,"Turun lewat gang Sannenzaka."],
+["Gion dan Hanamikoji","Gion",35.0037,135.7756,"santai",75,10,21,"Gratis",2,8,"Senja adalah waktu terbaik."],
+["Nishiki Market","Tengah kota",35.005,135.7649,"kuliner",75,10,18,"¥1.500 jajan",1,8,"Jangan makan sambil berjalan di lorong."],
+["Kamo River","Tengah kota",35.0116,135.7681,"santai",60,6,22,"Gratis",2,7,"Duduk di tepi sungai saat petang."],
+["Nanzen-ji","Higashiyama",35.0113,135.794,"budaya",60,8.7,17,"¥600",0,7,"Ada akuaduk bata yang unik."],
+["Philosopher’s Path","Higashiyama",35.027,135.7948,"alam",75,6,20,"Gratis",1,8,"Jalan santai di tepi kanal."],
+["Ginkaku-ji","Higashiyama",35.027,135.7982,"budaya",60,9,17,"¥500",0,7,"Ujung Philosopher’s Path."],
+["Kinkaku-ji","Kita",35.0394,135.7292,"budaya",60,9,17,"¥500",0,9,"Ramai, datang saat buka."],
+["Arashiyama Bamboo Grove","Arashiyama",35.017,135.6713,"alam",75,6,22,"Gratis",0,10,"Pagi sekali untuk foto tanpa antrean."],
+["Tenryu-ji","Arashiyama",35.0157,135.6733,"budaya",60,8.5,17,"¥500",1,7,"Taman zen dengan kolam."]]}};
+var MD={bali:{c:function(n){return n>=1000?"Rp"+Math.round(n/1000)+"rb":"Rp"+Math.round(n)},m:[{n:"Jalan kaki",sp:4.5,o:0,x:2.5,f:function(){return 0}},{n:"Motor sewa (bensin)",p:1,sp:27,o:5,f:function(d){return Math.max(5000,d*1500)}},{n:"Gojek/Grab motor",sp:25,o:8,f:function(d){return Math.max(10000,d*3500)}},{n:"Grab/taksi mobil",sp:22,o:8,f:function(d){return Math.max(25000,d*6500)}}]},
+kyoto:{c:function(n){return"¥"+Math.round(n/10)*10},m:[{n:"Jalan kaki",sp:4.5,o:0,x:2.5,f:function(){return 0}},{n:"Bus/kereta",sp:16,o:10,f:function(d){return 230+Math.max(0,d-3)*40}},{n:"Taksi",sp:24,o:5,f:function(d){return 600+Math.max(0,d-1.7)*330}}]}};
+MD.generic={c:function(n){return Math.round(n)},m:[{n:"Jalan kaki",sp:4.5,o:0,x:2.5,f:function(){return 0}},{n:"Transport umum / taksi online",sp:20,o:10,f:function(){return null}}]};
+var DAYN=["Hari 1","Hari 2","Hari 3","Hari 4","Hari 5","Hari 6","Hari 7"];
+
+/* Mesin perhitungan: jarak, waktu tempuh, jadwal santai, urutan, pencarian cadangan. Tanpa akses DOM. */
+function hv(a,b){var r=Math.PI/180,x=(b[2]-a[2])*r,y=(b[3]-a[3])*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a[2]*r)*Math.cos(b[2]*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(q))}
+function T(a,b){var t=tinfo(b,[a[2],a[3]]).d;return{m:t.m,mode:t.n}}
+function fmt(m){m=Math.round(m);return String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0")}
+function sched(day){var t=570,prev=null,lunch=false,rows=[],w=[],tv=0;
+day.forEach(function(it){var p=PL(it),tr=prev?T(prev,p):null,a=t+(tr?tr.m:0);
+if(!lunch&&a>=735){var ls=Math.max(t,720);rows.push({k:"l",s:ls,e:ls+90});t=ls+90;lunch=true;a=t+(tr?tr.m:0)}
+if(tr)tv+=tr.m;var wt=a<p[6]*60?p[6]*60-a:0;if(wt)a=p[6]*60;var e=a+p[5];
+if(e>p[7]*60)w.push(p[0]+" tutup "+fmt(p[7]*60)+", kunjungan baru selesai "+fmt(e)+".");
+rows.push({k:"s",it:it,p:p,s:a,e:e,tr:tr,pv:prev,wt:wt});t=e+20;prev=p});
+var nm=day.filter(function(x){return!x.s}).length;if(nm>3)w.push(nm+" titik utama dalam sehari, melebihi gaya santai (maks. 3). Singgah tidak dihitung.");
+if(tv>120)w.push("Waktu di jalan "+tv+" menit, lebih dari 2 jam.");
+if(t-20>1230)w.push("Hari baru selesai "+fmt(t-20)+".");
+return{rows:rows,w:w,tv:tv}}
+function optim(d){var g=[];d.forEach(function(x){if(x.s&&g.length)g[g.length-1].push(x);else g.push([x])});var fr=g.filter(function(a){return!a[0].pin}).sort(function(a,b){return PL(a[0])[9]-PL(b[0])[9]}),k=0,o=[];g.forEach(function(a){(a[0].pin?a:fr[k++]).forEach(function(x){o.push(x)})});d.splice.apply(d,[0,d.length].concat(o))}
+function addP(id){var bi=0,bc=1e9;S.days.forEach(function(d,i){var c=d.length?d.reduce(function(s,x){return s+hv(PL(x),P[id])},0)/d.length:14;c+=d.length*7+(d.length>=3?100:0);if(c<bc){bc=c;bi=i}});
+S.days[bi].push({id:id,pin:false});optim(S.days[bi]);return bi}
+function gen(){var n=S.days.length||3,left=P.map(function(_,i){return i}).filter(function(i){return!isCl(P[i])}).sort(function(a,b){return P[b][10]-P[a][10]}),days=[];
+for(var d=0;d<n;d++){var g=[];if(left.length){var s=left.shift();g.push(s);while(g.length<3&&left.length){var bi=-1,bd=1e9;left.forEach(function(i,j){var x=hv(P[i],P[s]);if(x<bd){bd=x;bi=j}});if(bd>25)break;g.push(left.splice(bi,1)[0])}}
+var dd=g.map(function(id){return{id:id,pin:false}});optim(dd);days.push(dd)}S.days=days}
+function used(){var u={};S.days.forEach(function(d){d.forEach(function(x){if(!x.s)u[x.id]=1})});return u}
+function fh(m){return m<60?m+" mnt":Math.floor(m/60)+" j "+(m%60)+" mnt"}
+function tinfo(p,o){o=o||S.pos;var km=hv([0,0,o[0],o[1]],p)*1.35,md=MD[S.dest]||MD.generic;var L=md.m.filter(function(x){return!x.x||km<=x.x}).map(function(x){var c=x.f(km);return{n:x.n,p:x.p,m:Math.round(km/x.sp*60+x.o),c:c==null?"cek lokasi":c?md.c(c):"Gratis"}});var b=L.slice().sort(function(a,b){return a.m-b.m})[0];var d=L.filter(function(x){return!x.p}).sort(function(a,b){return a.m-b.m})[0];return{km:km,L:L,b:b,d:d}}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function outd(p){return p[4]=="taman"||(!/museum|galeri|gallery|pasar|market|mall|kafe|cafe|aquarium/i.test(p[0])&&!/^(kuliner|kafe|belanja|spa|museum)$/.test(p[4]))}
+function perms(a){if(a.length<2)return[a];var o=[];a.forEach(function(x,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){o.push([x].concat(p))})});return o}
+function dcost(di,day){var s=sched(day),c=0;s.rows.forEach(function(r){if(r.k=="s"&&outd(r.p))c+=wrain(di,r.s,r.e)||0});c+=s.w.filter(function(x){return/tutup/.test(x)}).length*200;var q=day.map(function(x){return PL(x)[9]});for(var i=0;i<q.length;i++)for(var j=i+1;j<q.length;j++)if(q[i]>q[j])c+=6;return c}
+function PL(x){return x.s?B[x.id]:P[x.id]}
+function tk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function ckey(p){return S.dest+"|"+p[0]}
+function ick(k){var c=S.cl&&S.cl[k];if(!c)return false;if(c.m=="perm")return true;if(c.m=="day")return c.t==tk(new Date());return!(S.start&&tk(new Date())>=dkey(S.days.length))}
+function isCl(p){return ick(ckey(p))}
+function ckeys(){return Object.keys(S.cl||{}).filter(function(x){return x.indexOf(S.dest+"|")==0&&ick(x)})}
+function cands(o){var res=[],rad=o.rad,note="",ex={},a,c,day=S.days[o.d]||[];S.days.forEach(function(d){d.forEach(function(x){if(x.s)ex[x.id]=1})});
+function ok(b,i){if(ex[i]||isCl(b))return false;return o.cat=="indoor"?b[4]!="taman":o.cat=="semua"||b[4]==o.cat}
+if(o.k=="rep"){a=PL(day[o.i]);for(;;){B.forEach(function(b,i){var km=hv(a,b);if(b!==a&&km<=rad&&ok(b,i))res.push({i:i,b:b,key:km,t:Math.round(km*1.35/4.5*60)+1+" mnt jalan kaki ("+(km<1?Math.round(km*1000)+" m":km.toFixed(1)+" km")+")"})});if(res.length||rad>=2)break;rad=rad<1?1:2;note="Tidak ada hasil di radius pilihan, dilebarkan ke "+rad+" km."}}
+else if(o.k=="gap"){c=PL(day[o.i]);a=o.i>0?PL(day[o.i-1]):S.pos?[0,0,S.pos[0],S.pos[1]]:c;B.forEach(function(b,i){if(!ok(b,i))return;var x=T(a,b).m,y=T(b,c).m,dt=x+b[5]+y-T(a,c).m;if(dt<=o.av)res.push({i:i,b:b,key:dt,t:"tambah "+Math.max(0,dt)+" mnt dari jadwal"})})}
+else if(S.pos){a=[0,0,S.pos[0],S.pos[1]];B.forEach(function(b,i){if(!ok(b,i))return;var t=T(a,b);if(2*t.m+b[5]<=o.av)res.push({i:i,b:b,key:t.m,t:t.m+" mnt, "+t.mode+" (pergi-pulang muat)"})})}
+res.sort(function(x,y){return x.key-y.key});return{res:res.slice(0,12),note:note}}
+function dist(p){var o=S.pos||D[S.dest].c;return hv([0,0,o[0],o[1]],p)}
+
+/* Cuaca (Open-Meteo): ambil, simpan, dan sesuaikan itinerary dengan hujan. */
+function wl(){try{WX=JSON.parse(localStorage.getItem("jp_wx"))||{}}catch(e){WX={}}}
+function ws(){try{localStorage.setItem("jp_wx",JSON.stringify(WX))}catch(e){}}
+function wfetch(){if(!S.start)return;var k=S.dest,o=D[k];wmsg="Mengambil prakiraan cuaca…";R();fetch("https://api.open-meteo.com/v1/forecast?latitude="+o.c[0]+"&longitude="+o.c[1]+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=precipitation_probability&timezone=auto&forecast_days=16").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){WX[k]={t:Date.now(),d:j.daily,h:j.hourly};ws();wmsg="";R()}).catch(function(){wmsg="Gagal mengambil cuaca."+(WX[k]?" Memakai data tersimpan.":" Coba lagi saat ada sinyal.");R()})}
+function wmaybe(f){if(S.start&&navigator.onLine!==false){var w=WX[S.dest];if(f||!w||Date.now()-w.t>108e5)wfetch()}}
+function dobj(di){var p=S.start.split("-");return new Date(+p[0],+p[1]-1,+p[2]+di)}
+function dkey(di){if(!S.start)return null;var d=dobj(di);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function wday(di){var w=WX[S.dest],k=dkey(di);if(!w||!k)return null;var i=w.d.time.indexOf(k);return i<0?null:{c:w.d.weather_code[i],hi:w.d.temperature_2m_max[i],lo:w.d.temperature_2m_min[i],pp:w.d.precipitation_probability_max[i]||0}}
+function wrain(di,s,e){var w=WX[S.dest],k=dkey(di);if(!w||!k)return null;var a=Math.floor(s/60),b=Math.max(a,Math.ceil(e/60)-1),m=0,n=0;for(var h=a;h<=b&&h<24;h++){var i=w.h.time.indexOf(k+"T"+String(h).padStart(2,"0")+":00"),v=i>=0?w.h.precipitation_probability[i]:null;if(v!=null){m=Math.max(m,v);n++}}return n?m:null}
+function wtxt(c){return c==0?"Cerah":c<=3?"Berawan":c<=48?"Berkabut":c<=57?"Gerimis":c<=67?"Hujan":c<=77?"Salju":c<=82?"Hujan deras sesaat":c<=86?"Salju":"Badai petir"}
+function wsug(){var o=[],u={};S.days.forEach(function(day,i){var w=wday(i);if(!w||w.pp<70)return;var oc=day.filter(function(x){return outd(PL(x))}).length;if(oc<2)return;var bj=-1,bp=36;S.days.forEach(function(d2,j){var v=wday(j);if(j!=i&&!u[j]&&v&&v.pp<bp){bp=v.pp;bj=j}});if(bj>=0){u[bj]=1;o.push({i:i,j:bj,m:DAYN[i]+" diperkirakan hujan "+w.pp+"% dengan "+oc+" tempat outdoor, sedangkan "+DAYN[bj]+" lebih cerah ("+bp+"%)."})}});return o}
+function wadj(){var n=0;mut(function(){S.days.forEach(function(day,di){if(!wday(di)||day.length<2)return;var g=[];day.forEach(function(x){if(x.s&&g.length)g[g.length-1].push(x);else g.push([x])});var fi=[],fr=[];g.forEach(function(a,i){if(!a[0].pin){fi.push(i);fr.push(a)}});if(fr.length<2||fr.length>5)return;var bc=dcost(di,day)-10,best=null;perms(fr).forEach(function(pm){var t=g.slice();fi.forEach(function(ix,k){t[ix]=pm[k]});var f=[].concat.apply([],t),c=dcost(di,f);if(c<bc){bc=c;best=f}});if(best){S.days[di]=best;n++}})},"");toast=n?"Urutan "+n+" hari disesuaikan agar tempat outdoor menghindari jam hujan.":"Tidak ada penyesuaian yang membantu, atau data cuaca belum ada.";R()}
+
+/* Unduh area dari OpenStreetMap (tempat wisata dan cadangan), simpan, ekspor, dan impor. */
+function ld(){try{var a=JSON.parse(localStorage.getItem(AK))||{};Object.keys(a).forEach(function(k){D[k]=a[k]})}catch(e){}try{var m=JSON.parse(localStorage.getItem("jp_bk"))||{};Object.keys(m).forEach(function(k){if(D[k]&&!D[k].t)D[k].bk=m[k]})}catch(e){}}
+function sa(k){try{var a=JSON.parse(localStorage.getItem(AK))||{};if(D[k]&&D[k].t)a[k]=D[k];else delete a[k];localStorage.setItem(AK,JSON.stringify(a))}catch(e){amsg="Penyimpanan penuh atau diblokir browser."}}
+function sw(k){S.bd=S.bd||{};S.bd[S.dest]=S.days;S.dest=k;load();H=[];if(S.bd[k]&&S.bd[k].length)S.days=S.bd[k];else{S.days=[[],[],[]];gen()}save()}
+function parseOSM(els,area){var seen={},out=[];area=esc(area);els.forEach(function(e){var t=e.tags||{},n=t["name:id"]||t["name:en"]||t.name,la=e.lat!=null?e.lat:e.center&&e.center.lat,lo=e.lon!=null?e.lon:e.center&&e.center.lon;
+if(!n||la==null||lo==null||seen[n.toLowerCase()])return;var cat="budaya",dur=75,tod=0;
+if(t.natural=="beach"){cat="pantai";dur=120;tod=2}else if(t.natural||t.leisure=="park"||t.leisure=="garden"){cat="alam"}else if(t.tourism=="viewpoint"){cat="alam";dur=45;tod=2}else if(t.amenity=="marketplace"){cat="kuliner";tod=1}else if(t.tourism=="museum"||t.tourism=="gallery"){dur=90;tod=1}else if(t.tourism=="zoo"||t.tourism=="theme_park"){cat="santai";dur=150;tod=1}
+var sc=(t.wikidata?5:0)+(t.wikipedia?3:0)+(t.website?1:0)+(t.tourism=="attraction"?2:0)+(t.historic?1:0)+(t.opening_hours?1:0)+(t.image?1:0);
+var op=9,cl=17,kn=false,oh=t.opening_hours||"";
+if(/24\/7/.test(oh)){op=6;cl=22;kn=true}else{var m=oh.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);if(m){op=+m[1]+m[2]/60;cl=+m[3]+m[4]/60;if(cl<=op)cl+=24;if(cl>24)cl=24;kn=true}}
+var fee=t.fee=="no"?"Gratis":t.fee=="yes"?"Berbayar":"Cek di lokasi";
+var tip=t.description&&t.description.length<110?esc(t.description):kn?"Jam buka dari OpenStreetMap, cek ulang sebelum berangkat.":"Jam buka belum diketahui, diperkirakan 09.00–17.00.";
+seen[n.toLowerCase()]=1;out.push([esc(n),esc(t["addr:suburb"]||t["addr:city"]||"")||area,la,lo,cat,dur,op,cl,fee,tod,sc,tip])});
+out.sort(function(a,b){return b[10]-a[10]});return out.slice(0,40)}
+function oq(la,lo,r){var a='["name"](around:'+r+','+la+','+lo+');';return'[out:json][timeout:25];('+['["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]','["historic"~"^(monument|castle|ruins|temple|shrine|archaeological_site|memorial)$"]','["leisure"~"^(park|garden)$"]','["natural"~"^(beach|peak|waterfall|hot_spring)$"]','["amenity"="marketplace"]'].map(function(f){return"nw"+f+a}).join("")+");out center tags 400;"}
+function cari(q){aqv=q;amsg="Mencari “"+esc(q)+"”…";R();fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=id&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){if(!a.length){amsg="Tempat tidak ditemukan. Coba nama lain.";asr=null}else{asr={n:esc(a[0].display_name.split(",").slice(0,2).join(",").trim()),la:+a[0].lat,lo:+a[0].lon};amsg=""}R()}).catch(function(){amsg="Gagal mencari. Periksa sinyal.";R()})}
+var OE=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+function ovp(r,mk){var T=[[0,12000],[1,12000],[2,12000],[1,6000],[0,6000]],i=0,last="";
+function go(){if(i>=T.length)return Promise.reject(new Error(last||"server sibuk"));var t=T[i++];amsg="Mengunduh data, percobaan "+i+" dari "+T.length+"…";R();
+return fetch(OE[t[0]],{method:"POST",body:new URLSearchParams({data:(mk||oq)(r.la,r.lo,t[1])})}).then(function(x){if(!x.ok){last="server "+x.status;return new Promise(function(ok){setTimeout(ok,1500)}).then(go)}return x.json().then(function(j){if(j.remark&&!(j.elements||[]).length){last="server sibuk";return go()}return j})}).catch(function(e){last=e.message||"jaringan";return go()})}
+return go()}
+function unduh(r,key){busy=true;amsg="Mengunduh tempat wisata, tunggu sebentar…";R();
+ovp(r).then(function(j){var pl=parseOSM(j.elements||[],r.n.split(",")[0]);if(pl.length<3)throw new Error("data terlalu sedikit");
+var k=key||"a"+Date.now().toString(36);D[k]={n:r.n,c:[r.la,r.lo],la:r.la,lo:r.lo,sp:20,mode:"kendaraan",t:Date.now(),pl:pl,info:{"Sumber data":"OpenStreetMap","Catatan":"Mata uang, nomor darurat, dan transport belum tersedia untuk area ini."},tips:["Jam buka dari OpenStreetMap bisa tidak lengkap. Tempat tanpa data jam diberi 09.00–17.00 sebagai perkiraan.","Cek ulang tempat penting lewat Google Maps saat ada sinyal."]};
+sa(k);S.bd=S.bd||{};busy=false;amsg="";if(key){delete S.bd[k];if(S.dest==k){load();S.days=[[],[],[]];gen()}save()}else{sw(k);asr=null}toast=r.n.split(",")[0]+": "+pl.length+" tempat wisata tersimpan. Mengunduh kafe dan rekreasi…";R();getbk(k,r)}).catch(function(e){busy=false;amsg="Gagal mengunduh ("+e.message+"). Coba lagi saat ada sinyal.";R()})}
+function umur(t){var d=Math.floor((Date.now()-t)/864e5);return"diunduh "+(d<1?"hari ini":d+" hari lalu")}
+function expo(){var a={};Object.keys(D).forEach(function(k){if(D[k].t)a[k]=D[k]});var b=new Blob([JSON.stringify({v:1,areas:a,bd:S.bd||{},dest:S.dest,days:S.days})],{type:"application/json"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="jalan-pelan-cadangan.json";l.click()}
+function impo(f){var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);Object.keys(x.areas||{}).forEach(function(k){D[k]=x.areas[k];sa(k)});S.bd=x.bd||S.bd;if(x.dest&&D[x.dest]){S.dest=x.dest;S.days=x.days||[[],[],[]];load()}save();toast="Cadangan diimpor.";R()}catch(e){amsg="File cadangan tidak valid.";R()}};r.readAsText(f)}
+function oqb(la,lo,r){var a='["name"](around:'+r+','+la+','+lo+');',f=['["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]','["historic"~"^(monument|castle|ruins|temple|shrine|archaeological_site|memorial)$"]','["leisure"~"^(park|garden)$"]','["natural"~"^(beach|peak|waterfall|hot_spring)$"]','["amenity"="marketplace"]'].map(function(x){return"nw"+x+a}).join(""),g='["name"](around.a:1000);';return'[out:json][timeout:40];('+f+')->.a;(nw["amenity"~"^(cafe|spa)$"]'+g+'nw["shop"~"^(mall|massage)$"]'+g+'nw["leisure"~"^(park|garden|spa|sauna)$"]'+g+'nw["tourism"="museum"]'+g+');out center tags 700;'}
+function parseBK(els,area){var seen={},out=[];area=esc(area);els.forEach(function(e){var t=e.tags||{},n=t["name:id"]||t["name:en"]||t.name,la=e.lat!=null?e.lat:e.center&&e.center.lat,lo=e.lon!=null?e.lon:e.center&&e.center.lon;if(!n)return;if(la==null||lo==null)return;var sk=n.toLowerCase()+"|"+Math.round(la*400);if(seen[sk])return;
+var c=t.amenity=="cafe"?["kafe",40]:t.shop=="mall"?["belanja",45]:(t.amenity=="spa"||t.leisure=="spa"||t.leisure=="sauna"||t.shop=="massage")?["spa",60]:t.tourism=="museum"?["museum",45]:["taman",30],oh=t.opening_hours||"",op=8,cl=21,kn=false;
+if(/24\/7/.test(oh)){op=6;cl=24;kn=true}else{var m=oh.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);if(m){op=+m[1]+m[2]/60;cl=+m[3]+m[4]/60;if(cl<=op)cl+=24;if(cl>24)cl=24;kn=true}}
+seen[sk]=1;out.push([esc(n),esc(t["addr:suburb"]||"")||area,la,lo,c[0],c[1],op,cl,kn?"Jam buka OSM":"Jam buka belum diketahui",1,(t.website?2:0)+(t.opening_hours?1:0)+(t.wikidata?2:0),"Data OpenStreetMap, cek ulang di lokasi."])});
+out.sort(function(a,b){return b[10]-a[10]});return out.slice(0,400)}
+function getbk(k,r){busy=true;amsg="Mengunduh data cadangan…";R();ovp(r,oqb).then(function(j){D[k].bk=parseBK(j.elements||[],r.n.split(",")[0]);if(D[k].t)sa(k);else try{var m=JSON.parse(localStorage.getItem("jp_bk"))||{};m[k]=D[k].bk;localStorage.setItem("jp_bk",JSON.stringify(m))}catch(e){}busy=false;amsg="";if(S.dest==k)load();toast=D[k].bk.length+" tempat cadangan (kafe, taman, dll) tersimpan.";R()}).catch(function(e){busy=false;amsg="Gagal mengunduh data cadangan ("+(e&&e.message||"jaringan")+"). Coba lagi saat sinyal lebih baik.";R()})}
+function bpick(ci,m){var o=bp,p=B[ci];bp=null;mut(function(){S.cl=S.cl||{};var day=S.days[o.k=="free"?o.td:o.d];if(o.k=="rep"){if(m=="ganti"){if(o.mark)S.cl[ckey(PL(day[o.i]))]={m:o.sc,t:tk(new Date())};day[o.i]={id:ci,s:1,pin:false}}else day.splice(o.i+1,0,{id:ci,s:1,pin:false})}else if(o.k=="gap")day.splice(o.i,0,{id:ci,s:1,pin:false});else day.push({id:ci,s:1,pin:false})},p[0]+" masuk ke "+DAYN[o.k=="free"?o.td:o.d]+".")}
+
+/* Tampilan: semua fungsi yang membuat HTML dan merender layar. */
+function tH(p){if(!S.pos)return"";var t=tinfo(p),km=t.km.toFixed(1).replace(".",","),g="https://www.google.com/maps/dir/?api=1&origin="+S.pos[0]+","+S.pos[1]+"&destination="+p[2]+","+p[3];
+if(t.km>150)return'<div class="warn">Sekitar '+Math.round(t.km)+' km dari lokasi Anda, perlu pesawat atau kereta jarak jauh. <a href="'+g+'" target="_blank" rel="noopener">Lihat rute</a></div>';
+return'<details class="tx"><summary>Dari lokasi Anda: '+km+' km, ±'+fh(t.b.m)+' ('+t.b.n+')</summary><table>'+t.L.map(function(x){return'<tr><td>'+x.n+'</td><td>±'+fh(x.m)+'</td><td>'+x.c+'</td></tr>'}).join("")+'</table><div class="mut">Estimasi kasar dari jarak, bukan harga resmi.</div><a href="'+g+'" target="_blank" rel="noopener">Buka rute di Google Maps</a></details>'}
+function gps(){if(!navigator.geolocation){geoMsg="GPS tidak tersedia di perangkat ini.";R();return}geoMsg="Mencari lokasi…";R();navigator.geolocation.getCurrentPosition(function(p){S.pos=[p.coords.latitude,p.coords.longitude];S.src="gps";S.acc=Math.round(p.coords.accuracy);geoMsg="";save();R()},function(){geoMsg="Izin lokasi ditolak atau GPS mati. Atur titik manual.";R()},{timeout:10000,enableHighAccuracy:true})}
+function locCard(){var t=S.pos?(S.src=="gps"?"Lokasi GPS"+(S.acc?" (±"+S.acc+" m)":""):"Titik kustom"):"Lokasi belum diatur";return offB()+'<div class="loc"><div class="sp"><b>'+t+'</b><div class="mut">'+(S.pos?S.pos[0].toFixed(4)+", "+S.pos[1].toFixed(4):"Izinkan GPS atau tentukan titik sendiri.")+(geoMsg?" "+geoMsg:"")+'</div></div><button data-a="geo">GPS</button><button class="pri" data-a="loc">Atur titik</button></div>'}
+function lsheet(){var o=D[S.dest],pl=o.pl,la=[],ln=[];pl.forEach(function(p){la.push(p[2]);ln.push(p[3])});var inR=S.pos&&hv([0,0,S.pos[0],S.pos[1]],[0,0,o.c[0],o.c[1]])<150;if(inR){la.push(S.pos[0]);ln.push(S.pos[1])}
+var a=Math.min.apply(0,la),b=Math.max.apply(0,la),c=Math.min.apply(0,ln),d=Math.max.apply(0,ln),pa=(b-a)*.1+.002,pc=(d-c)*.1+.002;a-=pa;b+=pa;c-=pc;d+=pc;MB={a:a,b:b,c:c,d:d};
+var W=320,k=Math.cos((a+b)/2*Math.PI/180),Hh=Math.max(200,Math.min(420,W*(b-a)/((d-c)*k)));function X(l){return(l-c)/(d-c)*W}function Y(l){return(b-l)/(b-a)*Hh}
+var s='<svg id="pick" viewBox="0 0 '+W+' '+Hh+'" width="100%" style="background:var(--seaT);border-radius:14px;display:block;touch-action:manipulation">';
+pl.forEach(function(p){s+='<circle cx="'+X(p[3])+'" cy="'+Y(p[2])+'" r="4" fill="var(--mut)"/><text x="'+(X(p[3])+6)+'" y="'+(Y(p[2])+3)+'" font-size="9" fill="var(--ink)" style="pointer-events:none">'+p[0].split(" ").slice(0,2).join(" ")+'</text>'});
+if(inR)s+='<circle cx="'+X(S.pos[1])+'" cy="'+Y(S.pos[0])+'" r="8" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/>';s+='</svg>';
+return'<div id="sheet" data-a="lx"><div><div class="row"><h2 style="margin:0;font-size:20px" class="sp">Atur titik lokasi</h2><button data-a="lx">Selesai</button></div><p class="mut">Ketuk peta skematis untuk menaruh titik Anda (titik abu-abu adalah tempat wisata).'+(S.pos&&!inR?" Lokasi Anda sekarang di luar area peta ini.":"")+'</p>'+s+'<input type="text" id="coord" placeholder="Atau tempel koordinat, mis. -8.70, 115.16"><div class="row"><button class="pri" data-a="applyc">Terapkan koordinat</button><button data-a="geo">Pakai GPS</button></div>'+(geoMsg?'<p class="mut">'+geoMsg+'</p>':"")+'</div></div>'}
+function setPick(e,sv){if(!MB)return;var r=sv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;S.pos=[+(MB.b-fy*(MB.b-MB.a)).toFixed(5),+(MB.c+fx*(MB.d-MB.c)).toFixed(5)];S.src="custom";S.acc=0;geoMsg="";save();R()}
+function offB(){return swOK&&navigator.onLine!==false?'<div class="mut" style="margin:-4px 0 8px">Siap dipakai offline.</div>':navigator.onLine===false?'<div class="warn">Mode offline. Itinerary, GPS, dan estimasi transportasi tetap jalan. Tautan Google Maps butuh sinyal.</div>':""}
+function area(){var h="<h1>Area saya</h1>"+locCard()+'<p class="mut">Unduh tempat wisata satu kota lalu pakai tanpa sinyal. Data dari OpenStreetMap.</p><div class="row"><input type="text" id="aq" value="'+esc(aqv)+'" placeholder="Kota atau negara, mis. Osaka" style="flex:1;width:auto"><button class="pri" data-a="cari">Cari</button></div>';
+if(amsg)h+='<p class="mut">'+amsg+"</p>";
+if(asr)h+='<div class="loc"><div class="sp"><b>'+asr.n+'</b><div class="mut">Radius 12 km dari titik pusat</div></div><button class="pri" data-a="dl"'+(busy?" disabled":"")+">Unduh area</button></div>";
+Object.keys(D).forEach(function(k){var a=D[k];h+='<div class="pl"><div class="sp"><b>'+a.n+(S.dest==k?" (dipakai)":"")+'</b><div class="mut">'+a.pl.length+" tempat, "+(a.t?(a.bk?a.bk.length+" cadangan, ":"belum ada data cadangan, "):"")+(a.t?umur(a.t)+", "+Math.round(JSON.stringify(a).length/1024)+" KB":"contoh bawaan")+"</div>"+(a.t&&Date.now()-a.t>15552e6?'<div class="warn">Data lebih dari 6 bulan. Perbarui sebelum berangkat.</div>':"")+"</div>"+(a.t?'<button data-a="use" data-k="'+k+'">Pakai</button><button data-a="upd" data-k="'+k+'">Perbarui</button><button data-a="del" data-k="'+k+'">Hapus</button>':'<button data-a="use" data-k="'+k+'">Pakai</button>')+"</div>"});
+return h+'<div class="row" style="margin-top:14px"><button data-a="exp">Ekspor cadangan</button><label class="mut">Impor: <input type="file" accept=".json" data-c="imp"></label></div>'}
+function rc(di,r){var x=outd(r.p)?wrain(di,r.s,r.e):null;return(r.it.s?'<span class="chip">Singgah</span>':"")+(x==null?"":'<span class="chip'+(x>=50?" rain":"")+'">Hujan '+x+"%</span>")}
+function ago(t){var m=Math.round((Date.now()-t)/6e4);return m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"}
+function wline(di){if(!S.start)return"";var w=wday(di);return'<div class="mut" style="margin:-4px 0 6px">'+dobj(di).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})+(w?", "+wtxt(w.c)+", peluang hujan "+w.pp+"%, "+Math.round(w.lo)+"–"+Math.round(w.hi)+"°C":WX[S.dest]?", prakiraan belum tersedia (maks. 16 hari ke depan)":", belum ada data cuaca")+"</div>"}
+function wctl(){var w=WX[S.dest],h='<div class="row" style="margin-top:10px"><span class="mut">Mulai</span><input type="date" id="sd" value="'+(S.start||"")+'" data-c="sd"><button data-a="wx">Cuaca</button><button data-a="wadj">Sesuaikan cuaca</button></div>';
+if(wmsg)h+='<p class="mut">'+wmsg+"</p>";else if(!S.start)h+='<p class="mut">Pilih tanggal mulai untuk melihat prakiraan cuaca tiap hari.</p>';else if(w)h+='<p class="mut">Prakiraan diambil '+ago(w.t)+(Date.now()-w.t>432e5?". Data mulai lama, perbarui saat ada sinyal.":".")+"</p>";
+wsug().forEach(function(x){h+='<div class="warn">'+x.m+' <button data-a="swapd" data-d="'+x.i+'" data-i="'+x.j+'">Tukar hari</button></div>'});return h}
+function legH(a,b,tr){var t=tinfo(b,[a[2],a[3]]);return'<details class="tx tr"><summary>'+tr.m+" mnt, "+tr.mode+" ("+t.km.toFixed(1).replace(".",",")+' km)</summary><table>'+t.L.map(function(x){return"<tr><td>"+x.n+"</td><td>±"+fh(x.m)+"</td><td>"+x.c+"</td></tr>"}).join("")+'</table><a href="https://www.google.com/maps/dir/?api=1&origin='+a[2]+","+a[3]+"&destination="+b[2]+","+b[3]+'" target="_blank" rel="noopener">Rute di Google Maps</a></details>'}
+function cll(){var k=ckeys();if(!k.length)return"";return'<div class="dh"><h2 style="font-size:18px">Ditandai tutup</h2></div>'+k.map(function(x,i){return'<div class="pl"><div class="sp"><b>'+x.slice(S.dest.length+1)+'</b><div class="mut">'+({trip:"selama perjalanan",day:"hari ini saja",perm:"permanen"})[S.cl[x].m]+'</div></div><button data-a="bu" data-i="'+i+'">Batalkan</button></div>'}).join("")}
+function bsheet(){var o=bp,h='<div id="sheet" data-a="bx"><div><div class="row"><h2 style="margin:0;font-size:20px" class="sp">'+(o.k=="rep"?(o.mark?"Tutup atau renovasi":"Cadangan"):o.k=="gap"?"Isi waktu kosong":"Waktu kosong")+'</h2><button data-a="bx">Tutup</button></div>';
+if(!B.length){var dd=D[S.dest];return h+'<p class="mut">'+(dd.bk?"Tidak ada kafe atau rekreasi di sekitar tempat wisata area ini.":"Data kafe dan rekreasi untuk area ini belum diunduh di perangkat ini.")+'</p><button class="pri" data-a="gbk"'+(busy?" disabled":"")+">"+(dd.bk?"Unduh ulang":"Unduh sekarang")+"</button>"+(amsg?'<p class="mut">'+amsg+"</p>":"")+"</div></div>"}
+if(o.k=="free"&&!S.pos)return h+'<p class="mut">Atur lokasi Anda dulu (kartu lokasi di bagian atas).</p></div></div>';
+function bt(a,v,l,on){return'<button data-a="'+a+'" data-v="'+v+'"'+(on?' class="on"':"")+">"+l+"</button>"}
+var cs=["semua","kafe","taman","belanja","spa","museum","indoor"];
+if(o.k=="rep"){h+='<p class="mut">Dekat '+PL(S.days[o.d][o.i])[0]+'</p><div class="fl">'+[[.5,"500 m"],[1,"1 km"],[2,"2 km"]].map(function(r){return bt("br",r[0],r[1],o.rad==r[0])}).join("")+"</div>";if(o.mark)h+='<div class="fl"><span class="mut">Tutup:</span>'+[["day","Hari ini"],["trip","Perjalanan ini"],["perm","Permanen"]].map(function(r){return bt("bs",r[0],r[1],o.sc==r[0])}).join("")+"</div>"}
+else h+='<div class="fl"><span class="mut">Waktu:</span>'+[30,60,90,120].map(function(m){return bt("bm",m,m+" mnt",o.av==m)}).join("")+"</div>"+(o.k=="free"?'<div class="row"><span class="mut">Masukkan ke</span><select data-c="btd">'+S.days.map(function(_,k){return'<option value="'+k+'"'+(k==o.td?" selected":"")+">"+DAYN[k]+"</option>"}).join("")+"</select></div>":"");
+h+='<div class="fl">'+cs.map(function(c){return bt("bc",c,c=="indoor"?"Dalam ruangan":c,o.cat==c)}).join("")+"</div>";var r=cands(o);if(r.note)h+='<p class="mut">'+r.note+"</p>";
+if(!r.res.length)h+='<p class="mut">Tidak ada tempat yang cocok. Coba kategori atau waktu lain.</p>';
+r.res.forEach(function(x){h+='<div class="pl"><div class="sp"><b>'+x.b[0]+'</b><div class="mut">'+x.b[4]+", "+x.t+", singgah "+x.b[5]+" mnt, "+x.b[8]+"</div></div>"+(o.k=="rep"?'<button class="pri" data-a="bg" data-m="ganti" data-i="'+x.i+'">Ganti</button><button data-a="bg" data-m="sing" data-i="'+x.i+'">+ Singgah</button>':'<button class="pri" data-a="bg" data-m="sing" data-i="'+x.i+'">+ Singgah</button>')+"</div>"});
+if(o.mark)h+='<div class="row" style="margin-top:12px"><button data-a="brm">Tandai tutup dan hapus saja</button></div>';return h+"</div></div>"}
+function itin(){var h='<h1>Jalan Pelan</h1>'+locCard()+'<div class="row"><select data-c="dest">'+Object.keys(D).map(function(k){return'<option value="'+k+'"'+(k==S.dest?" selected":"")+'>'+D[k].n+'</option>'}).join("")+'</select><span class="sp"></span><button data-a="dm">−</button><b>'+S.days.length+' hari</b><button data-a="dp">+</button></div>'+
+wctl()+'<div class="row" style="margin-top:10px"><button class="pri" data-a="gen">Buat itinerary</button><button data-a="sheet">+ Tempat</button><button data-a="free">Waktu kosong</button>'+(H.length?'<button data-a="undo">Urungkan</button>':"")+"</div>";
+if(!S.days.some(function(d){return d.length}))h+='<p class="mut">Belum ada rencana. Tekan “Buat itinerary” untuk jadwal santai otomatis, atau tambah tempat satu per satu.</p>';
+S.days.forEach(function(day,di){var s=sched(day);
+h+='<div class="dh"><h2>'+DAYN[di]+'</h2><span class="mut">'+day.length+" titik, "+s.tv+" mnt di jalan</span></div>"+wline(di);
+if(!day.length)h+='<p class="mut">Hari ini masih kosong.</p>';
+s.w.forEach(function(x){h+='<div class="warn">'+x+"</div>"});var nr=s.rows.filter(function(r){return r.k=="s"&&outd(r.p)&&(wrain(di,r.s,r.e)||0)>=50}).length;if(nr)h+='<div class="warn">'+nr+" tempat outdoor berisiko hujan. Tekan “Sesuaikan cuaca” atau ganti dengan tempat indoor.</div>";
+var ix=0;s.rows.forEach(function(r){
+if(r.k=="l"){h+='<div class="lunch">Istirahat siang '+fmt(r.s)+"–"+fmt(r.e)+"</div>";return}
+if(r.tr)h+=legH(r.pv,r.p,r.tr);if(r.wt>=45)h+='<div class="warn">Tiba '+r.wt+' mnt sebelum '+r.p[0]+' buka. <button data-a="gap" data-d="'+di+'" data-i="'+ix+'" data-m="'+r.wt+'">Isi waktu</button></div>';
+var p=r.p;h+='<div class="st"><div class="tm">'+fmt(r.s)+'</div><div class="cd'+(r.it.pin?" pinned":"")+'"><b>'+p[0]+'</b><div class="mut">'+p[1]+', sampai '+fmt(r.e)+'</div><div class="chips"><span class="chip">'+p[4]+'</span><span class="chip">'+p[5]+' mnt</span><span class="chip">'+p[8]+'</span>'+rc(di,r)+'</div><div class="tip">'+p[11]+'</div>'+tH(p)+'<div class="ac">'+
+'<button data-a="bk" data-d="'+di+'" data-i="'+ix+'">Cadangan</button><button data-a="cl" data-d="'+di+'" data-i="'+ix+'">Tutup</button><button data-a="pin" data-d="'+di+'" data-i="'+ix+'">'+(r.it.pin?"Terkunci":"Kunci")+'</button><button data-a="up" data-d="'+di+'" data-i="'+ix+'">↑</button><button data-a="dn" data-d="'+di+'" data-i="'+ix+'">↓</button>'+
+'<select data-c="mv" data-d="'+di+'" data-i="'+ix+'">'+S.days.map(function(_,k){return'<option value="'+k+'"'+(k==di?" selected":"")+">"+DAYN[k]+"</option>"}).join("")+'</select><button data-a="rm" data-d="'+di+'" data-i="'+ix+'">Hapus</button></div></div></div>';ix++});
+h+='<div class="row"><button data-a="opt" data-d="'+di+'">Rapikan urutan</button>'+(S.days.length>1?'<button data-a="rd" data-d="'+di+'">Hapus hari</button>':"")+"</div>"});
+return h}
+function near(){var o=D[S.dest],u=used(),h="<h1>Terdekat</h1>"+locCard()+'<p style="margin:16px 0 0"><b>Radius '+rad+' km</b></p><input type="range" min="1" max="80" value="'+rad+'" data-c="rad">';
+var l=P.map(function(p,i){return{p:p,i:i,d:dist(p)}}).filter(function(x){return x.d<=rad}).sort(function(a,b){return a.d-b.d});
+if(!l.length)h+='<p class="mut">Tidak ada tempat dalam radius ini. Perlebar radius.</p>';
+l.forEach(function(x){var org=S.pos||o.c,tr=T([0,0,org[0],org[1]],x.p);h+='<div class="pl"><div class="sp"><b>'+x.p[0]+'</b><div class="mut">'+x.p[1]+", "+x.d.toFixed(1)+" km, "+tr.m+" mnt "+tr.mode+'</div><div class="mut">'+x.p[4]+", "+x.p[8]+", buka "+fmt(x.p[6]*60)+"–"+fmt(x.p[7]*60)+"</div></div>"+(isCl(x.p)?'<span class="mut">Ditandai tutup</span>':u[x.i]?'<span class="mut">Di rencana</span>':'<button data-a="add" data-i="'+x.i+'">Tambah</button>')+"</div>"});return h}
+function info(){var o=D[S.dest],h="<h1>Info "+o.n+"</h1>";Object.keys(o.info).forEach(function(k){h+='<div class="pl"><b style="width:92px">'+k+'</b><span class="sp">'+o.info[k]+"</span></div>"});
+h+="<h2 style=\"font-size:19px;margin-top:20px\">Tips lokal</h2><ul>"+o.tips.map(function(t){return"<li>"+t+"</li>"}).join("")+"</ul>";return h}
+function R(){var a=document.getElementById("app");a.innerHTML=S.tab=="i"?itin()+cll():S.tab=="n"?near():S.tab=="a"?area():info();
+document.getElementById("nav").innerHTML=[["i","Itinerary"],["n","Terdekat"],["a","Area"],["f","Info"]].map(function(t){return'<button data-a="tab" data-t="'+t[0]+'" class="'+(S.tab==t[0]?"on":"")+'">'+t[1]+"</button>"}).join("");
+document.getElementById("msg").innerHTML=toast?'<div id="toast"><span class="sp">'+toast+'</span>'+(H.length?'<button data-a="undo">Urungkan</button>':"")+'<button data-a="x">Tutup</button></div>':"";
+var u=used(),sh="";if(sheet){sh='<div id="sheet" data-a="sx"><div><div class="row"><h2 style="margin:0;font-size:20px" class="sp">Tambah tempat</h2><button data-a="sx">Tutup</button></div>';
+var rest=P.map(function(p,i){return i}).filter(function(i){return!u[i]});if(!rest.length)sh+='<p class="mut">Semua tempat sudah masuk rencana.</p>';
+rest.forEach(function(i){var p=P[i];sh+='<div class="pl"><div class="sp"><b>'+p[0]+'</b><div class="mut">'+p[1]+", "+p[4]+", "+p[5]+' mnt</div></div><button class="pri" data-a="add" data-i="'+i+'">Tambah</button></div>'});sh+="</div></div>"}
+if(locSheet)sh=lsheet();if(bp)sh=bsheet();document.getElementById("sheetbox").innerHTML=sh}
+
+/* Penanganan klik/ubah dan kode awal saat aplikasi dibuka. */
+document.addEventListener("click",function(e){var pk=e.target.closest("#pick");if(pk){setPick(e,pk);return}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,d=+b.dataset.d,i=+b.dataset.i;
+if((a=="sx"||a=="lx"||a=="bx")&&e.target!==b&&b.id=="sheet")return;
+if(a=="tab"){S.tab=b.dataset.t;toast=null;R();return}
+if(a=="x"){toast=null;R();return}
+if(a=="sheet"){sheet=true;R();return}if(a=="sx"){sheet=false;R();return}
+if(a=="undo"){if(H.length){S.days=JSON.parse(H.pop());save();note("Perubahan diurungkan.")}return}
+if(a=="bk"||a=="cl"){bp={k:"rep",d:d,i:i,mark:a=="cl",rad:.5,cat:wday(d)&&wday(d).pp>=50?"indoor":"semua",sc:"trip"};R();return}
+if(a=="gap"){bp={k:"gap",d:d,i:i,av:+b.dataset.m,cat:"semua"};R();return}
+if(a=="free"){bp={k:"free",td:0,av:90,cat:"semua"};R();return}
+if(a=="gbk"){var gd=D[S.dest];if(!busy)getbk(S.dest,{la:gd.la||gd.c[0],lo:gd.lo||gd.c[1],n:gd.n});return}
+if(a=="bx"){bp=null;R();return}
+if(a=="bc"){bp.cat=b.dataset.v;R();return}if(a=="br"){bp.rad=+b.dataset.v;R();return}if(a=="bs"){bp.sc=b.dataset.v;R();return}if(a=="bm"){bp.av=+b.dataset.v;R();return}
+if(a=="bg"){bpick(i,b.dataset.m);return}
+if(a=="brm"){var o=bp;bp=null;mut(function(){S.cl=S.cl||{};S.cl[ckey(PL(S.days[o.d][o.i]))]={m:o.sc,t:tk(new Date())};S.days[o.d].splice(o.i,1)},"Ditandai tutup dan dihapus dari rencana.");return}
+if(a=="bu"){var kk=ckeys()[i];mut(function(){delete S.cl[kk]},"Tanda tutup dibatalkan.");return}
+if(a=="wx"){wmaybe(true);return}if(a=="wadj"){wadj();return}if(a=="swapd"){mut(function(){var x=S.days[d];S.days[d]=S.days[i];S.days[i]=x},DAYN[d]+" dan "+DAYN[i]+" ditukar.");return}
+if(a=="cari"){var q=(document.getElementById("aq").value||"").trim();if(q)cari(q);return}
+if(a=="dl"){if(asr&&!busy)unduh(asr);return}
+if(a=="upd"){var A=D[b.dataset.k];if(!busy)unduh({la:A.la,lo:A.lo,n:A.n},b.dataset.k);return}
+if(a=="use"){sw(b.dataset.k);toast=null;R();wmaybe();return}
+if(a=="del"){var k=b.dataset.k;if(S.dest==k)sw("bali");delete D[k];if(S.bd)delete S.bd[k];sa(k);save();toast="Area dihapus.";R();return}
+if(a=="exp"){expo();return}
+if(a=="geo"){gps();return}if(a=="loc"){locSheet=true;R();return}if(a=="lx"){locSheet=false;R();return}if(a=="applyc"){var m=(document.getElementById("coord").value||"").match(/(-?\d+\.?\d*)\s*[,;\s]\s*(-?\d+\.?\d*)/);if(m&&Math.abs(+m[1])<=90&&Math.abs(+m[2])<=180){S.pos=[+m[1],+m[2]];S.src="custom";S.acc=0;geoMsg="";save();R()}else{geoMsg="Format koordinat tidak dikenali. Contoh: -8.70, 115.16";R()}return}
+if(a=="gen")return mut(gen,"Itinerary santai dibuat ulang.");
+if(a=="dp")return mut(function(){if(S.days.length<7)S.days.push([])},"Hari ditambah. Tambahkan tempat atau buat ulang.");
+if(a=="dm"){if(S.days.length>1)mut(function(){var g=S.days.pop();g.forEach(function(x){addP(x.id)})},"Hari terakhir dihapus, tempatnya disebar ke hari lain.");return}
+if(a=="rd")return mut(function(){var g=S.days.splice(d,1)[0];g.forEach(function(x){addP(x.id)})},"Hari dihapus, tempatnya disebar ke hari lain.");
+if(a=="add"){var dd;mut(function(){dd=addP(i)},"");toast=P[i][0]+" masuk ke "+DAYN[dd]+" dan jadwal dihitung ulang.";sheet=false;R();return}
+if(a=="opt")return mut(function(){optim(S.days[d])},"Urutan "+DAYN[d]+" dirapikan (tempat terkunci tetap di posisinya).");
+if(a=="pin")return mut(function(){S.days[d][i].pin=!S.days[d][i].pin});
+if(a=="rm")return mut(function(){S.days[d].splice(i,1)},"Tempat dihapus, jadwal dihitung ulang.");
+if(a=="up"&&i>0)return mut(function(){var g=S.days[d];g.splice(i-1,0,g.splice(i,1)[0])});
+if(a=="dn"&&i<S.days[d].length-1)return mut(function(){var g=S.days[d];g.splice(i+1,0,g.splice(i,1)[0])})});
+document.addEventListener("change",function(e){var c=e.target.dataset.c;if(!c)return;
+if(c=="dest"){sw(e.target.value);toast=null;R();wmaybe()}if(c=="btd"){bp.td=+e.target.value;R()}if(c=="sd"){var os=S.start;S.start=e.target.value;if(os&&os!=S.start&&S.cl)Object.keys(S.cl).forEach(function(k){if(S.cl[k].m=="trip")delete S.cl[k]});save();R();wmaybe(true)}if(c=="imp"&&e.target.files[0])impo(e.target.files[0]);
+if(c=="mv"){var d=+e.target.dataset.d,i=+e.target.dataset.i,t=+e.target.value;mut(function(){var x=S.days[d].splice(i,1)[0];S.days[t].push(x);optim(S.days[t])},"Dipindah ke "+DAYN[t]+", jadwal kedua hari dihitung ulang.")}});
+document.addEventListener("input",function(e){if(e.target.dataset.c=="rad"){rad=+e.target.value;var y=window.scrollY;R();window.scrollTo(0,y)}});
+ld();
+try{var s=JSON.parse(localStorage.getItem("jp1"));if(s&&D[s.dest]&&s.days){S=s;S.tab="i"}}catch(e){}
+load();
+if(!S.days.length||!S.days.some(function(d){return d.length})){S.days=[[],[],[]];gen()}
+wl();
+R();
+if(!S.pos||S.src=="gps")gps();
+wmaybe();
+window.addEventListener("online",R);
+window.addEventListener("offline",R);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){swOK=true;R()}).catch(function(){})}
+</script>
+</body></html>
