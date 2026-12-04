@@ -1,0 +1,24 @@
+JALAN PELAN - versi PWA (bisa dipakai offline)
+
+1. Unggah SEMUA file di folder ini ke hosting statis berHTTPS, misalnya:
+   - Netlify Drop (app.netlify.com/drop): seret folder ini, selesai.
+   - GitHub Pages atau Cloudflare Pages.
+   (Service worker hanya jalan di HTTPS. Membuka file langsung dari HP tidak cukup.)
+2. Di HP Android, buka alamat situs itu di Chrome SAAT ADA SINYAL.
+3. Tunggu tulisan "Siap dipakai offline" di bagian atas aplikasi.
+4. Menu titik tiga di Chrome > "Instal aplikasi" (atau "Tambahkan ke layar utama").
+5. Tes: nyalakan mode pesawat, lalu buka ikon Jalan Pelan. Itinerary tetap muncul.
+
+Yang tetap jalan offline: itinerary, edit otomatis, GPS, estimasi transportasi, info lokal.
+Butuh sinyal: tautan rute Google Maps, dan pembaruan versi aplikasi.
+Itinerary tersimpan di penyimpanan browser HP (localStorage). Jangan hapus data situs Chrome.
+Jika file diubah, naikkan nama cache di sw.js (jalan-pelan-v1 jadi v2) agar HP mengambil versi baru.
+
+FITUR UNDUH AREA (tab "Area")
+- Ketik nama kota, tekan Cari, lalu Unduh area. Perlu sinyal hanya saat mengunduh.
+- Data tempat dari OpenStreetMap (gratis), radius 12 km dari titik pusat, maksimal 40 tempat terpopuler.
+- Area tersimpan di HP dan bisa dipakai tanpa sinyal. Pakai, Perbarui, dan Hapus ada di daftar Area saya.
+- Perbarui membuat itinerary area itu dibuat ulang, karena daftar tempat bisa berubah.
+- Ekspor cadangan menyimpan area dan itinerary ke satu file .json. Impor memulihkannya.
+- Jam buka dari OpenStreetMap sering kosong. Tempat tanpa jam diberi perkiraan 09.00-17.00.
+- Gunakan secukupnya: server gratis OpenStreetMap punya batas pemakaian wajar.
