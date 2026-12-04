@@ -1,8 +1,61 @@
-JALAN PELAN - paket SATU FILE (tanpa folder)
+JALAN PELAN - versi PWA (bisa dipakai offline)
 
-Isi: index.html (seluruh aplikasi), sw.js, manifest.json, icon.svg, icon-192.png, icon-512.png.
-Unggah keenam file ini ke hosting HTTPS (misalnya GitHub Pages), semuanya di tingkat paling atas, tanpa folder.
-Hasilnya sama dengan paket modular. Paket modular hanya untuk memudahkan perubahan kode.
+1. Unggah SEMUA file di folder ini ke hosting statis berHTTPS, misalnya:
+   - Netlify Drop (app.netlify.com/drop): seret folder ini, selesai.
+   - GitHub Pages atau Cloudflare Pages.
+   (Service worker hanya jalan di HTTPS. Membuka file langsung dari HP tidak cukup.)
+2. Di HP Android, buka alamat situs itu di Chrome SAAT ADA SINYAL.
+3. Tunggu tulisan "Siap dipakai offline" di bagian atas aplikasi.
+4. Menu titik tiga di Chrome > "Instal aplikasi" (atau "Tambahkan ke layar utama").
+5. Tes: nyalakan mode pesawat, lalu buka ikon Jalan Pelan. Itinerary tetap muncul.
 
-Langkah: buka alamat situs di Chrome saat ada sinyal, tunggu "Siap dipakai offline", lalu menu titik tiga > Instal aplikasi.
-Jika memperbarui dari versi sebelumnya: timpa semua file, buka aplikasi dua kali saat ada sinyal.
+Yang tetap jalan offline: itinerary, edit otomatis, GPS, estimasi transportasi, info lokal.
+Butuh sinyal: tautan rute Google Maps, dan pembaruan versi aplikasi.
+Itinerary tersimpan di penyimpanan browser HP (localStorage). Jangan hapus data situs Chrome.
+Jika file diubah, naikkan nama cache di sw.js (jalan-pelan-v1 jadi v2) agar HP mengambil versi baru.
+
+FITUR UNDUH AREA (tab "Area")
+- Ketik nama kota, tekan Cari, lalu Unduh area. Perlu sinyal hanya saat mengunduh.
+- Data tempat dari OpenStreetMap (gratis), radius 12 km dari titik pusat, maksimal 40 tempat terpopuler.
+- Area tersimpan di HP dan bisa dipakai tanpa sinyal. Pakai, Perbarui, dan Hapus ada di daftar Area saya.
+- Perbarui membuat itinerary area itu dibuat ulang, karena daftar tempat bisa berubah.
+- Ekspor cadangan menyimpan area dan itinerary ke satu file .json. Impor memulihkannya.
+- Jam buka dari OpenStreetMap sering kosong. Tempat tanpa jam diberi perkiraan 09.00-17.00.
+- Gunakan secukupnya: server gratis OpenStreetMap punya batas pemakaian wajar.
+
+TRANSPORTASI ANTAR TITIK DAN CUACA (versi terbaru)
+- Ketuk baris "18 mnt, Gojek/Grab motor" di antara dua tempat untuk melihat semua moda, waktu, perkiraan biaya, dan tautan rute Google Maps.
+- Pilih tanggal mulai di itinerary untuk memuat prakiraan cuaca 16 hari (Open-Meteo, gratis). Prakiraan disimpan dan tetap tampil offline.
+- "Sesuaikan cuaca" mengatur ulang urutan tempat (yang tidak dikunci) agar tempat outdoor menghindari jam hujan.
+- Update: unggah ulang index.html dan sw.js ke GitHub, lalu buka aplikasi dua kali saat ada sinyal.
+
+CADANGAN, TANDAI TUTUP, SINGGAH, WAKTU KOSONG (versi terbaru)
+- Perbarui area di tab Area (sekali, saat ada sinyal) agar data kafe, taman, mal, spa, dan museum ikut tersimpan.
+- Di tiap kartu tempat: "Cadangan" (lihat pilihan sekitar) dan "Tutup" (tandai tutup lalu ganti).
+- Tutup bisa: Hari ini, Perjalanan ini (kedaluwarsa sehari setelah perjalanan jika ada tanggal mulai), atau Permanen. Daftar dan tombol Batalkan ada di bawah itinerary.
+- "Waktu kosong" (tombol atas) menampilkan tempat yang muat dalam 30-120 menit dari lokasi Anda. Jika tiba lebih awal dari jam buka, muncul tombol "Isi waktu".
+- Singgah tidak dihitung ke batas 3 titik utama per hari.
+
+STRUKTUR FILE (versi terpisah)
+index.html        Kerangka halaman saja
+css/style.css     Tampilan
+js/state.js       Status global dan simpan/muat itinerary
+js/data.js        Data bawaan (Bali, Kyoto), moda transportasi
+js/engine.js      Perhitungan jadwal, jarak, urutan, cadangan (tanpa tampilan)
+js/weather.js     Cuaca dan penyesuaian hujan
+js/areas.js       Unduh area OpenStreetMap, ekspor, impor
+js/ui.js          Pembuat tampilan
+js/main.js        Tombol dan kode awal
+sw.js             Penyimpan offline (daftar file ada di baris pertama)
+
+PENTING: unggah SELURUH isi folder, termasuk folder css dan js, dengan struktur yang sama.
+Jika menambah file baru, tambahkan namanya ke daftar A di baris pertama sw.js dan naikkan nama cache (v7 jadi v8).
+
+Jika layar kosong: kemungkinan folder css dan js belum terunggah. Aplikasi kini menampilkan daftar file yang gagal dimuat.
+Pilihan lebih mudah: pakai paket "satu-file" (hanya 6 file, tanpa folder). Hasilnya sama persis.
+
+KARTU TEMPAT (versi terbaru)
+- Tarik pegangan titik-titik di kiri nama untuk memindahkan tempat (dalam hari yang sama atau ke hari lain). Singgah ikut induknya.
+- Ikon gembok di sebelah nama mengunci posisi: tempat terkunci tidak bergeser oleh sistem dan tidak bisa ditarik.
+- Menu titik tiga: Hapus dan Pindah ke hari lain.
+- "Ganti / Cadangan" membuka pilihan pengganti. Nyalakan "Tempat ini tutup atau renovasi" untuk menandai tutup.
