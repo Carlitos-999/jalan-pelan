@@ -59,3 +59,8 @@ KARTU TEMPAT (versi terbaru)
 - Ikon gembok di sebelah nama mengunci posisi: tempat terkunci tidak bergeser oleh sistem dan tidak bisa ditarik.
 - Menu titik tiga: Hapus dan Pindah ke hari lain.
 - "Ganti / Cadangan" membuka pilihan pengganti. Nyalakan "Tempat ini tutup atau renovasi" untuk menandai tutup.
+
+VERSI TERBARU 2
+- Tab Terdekat dihapus. Tombol "+ Tempat" membuka pencarian: Wisata (radius 1-50 km, jadi tempat utama) dan kafe, taman, dll (200 m-2 km, jadi singgah).
+- Kartu lokasi: pilih GPS atau Area. Mode GPS memberi saran pindah area jika Anda jauh dari area aktif. Mode Area memakai pusat area atau titik kustom.
+- Satu tombol "Cek cuaca & sesuaikan": mengambil prakiraan lalu menyesuaikan urutan.
