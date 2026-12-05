@@ -64,3 +64,8 @@ VERSI TERBARU 2
 - Tab Terdekat dihapus. Tombol "+ Tempat" membuka pencarian: Wisata (radius 1-50 km, jadi tempat utama) dan kafe, taman, dll (200 m-2 km, jadi singgah).
 - Kartu lokasi: pilih GPS atau Area. Mode GPS memberi saran pindah area jika Anda jauh dari area aktif. Mode Area memakai pusat area atau titik kustom.
 - Satu tombol "Cek cuaca & sesuaikan": mengambil prakiraan lalu menyesuaikan urutan.
+
+ATUR TITIK LOKASI (mode Area)
+- Cari alamat atau nama tempat (butuh sinyal), pilih hasilnya.
+- Tempel koordinat atau tautan Google Maps yang memuat koordinat (tautan pendek maps.app.goo.gl tidak bisa dibaca).
+- Peta skematis: geser, cubit atau tombol +/- untuk zoom, ketuk untuk menaruh titik. Bisa dipakai offline.
