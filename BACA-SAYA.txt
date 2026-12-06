@@ -69,3 +69,9 @@ ATUR TITIK LOKASI (mode Area)
 - Cari alamat atau nama tempat (butuh sinyal), pilih hasilnya.
 - Tempel koordinat atau tautan Google Maps yang memuat koordinat (tautan pendek maps.app.goo.gl tidak bisa dibaca).
 - Peta skematis: geser, cubit atau tombol +/- untuk zoom, ketuk untuk menaruh titik. Bisa dipakai offline.
+
+MODE MANUAL DAN PENASIHAT AI
+- Area baru dan itinerary baru dimulai kosong. "Saran otomatis" membuat jadwal awal (ada konfirmasi jika sudah ada rencana).
+- Penasihat AI: tombol "Penasihat" > Salin itinerary untuk AI > tempel ke chat Claude > tempel balasannya > Baca usulan > Terapkan atau Abaikan satu per satu.
+- Penasihat hanya mengusulkan. Perubahan baru terjadi saat Anda menekan Terapkan. Tempat di luar data aplikasi ditandai dan tidak bisa diterapkan.
+- Tombol Urungkan di notifikasi dihapus. Perbaiki dengan drag atau Rapikan urutan.
