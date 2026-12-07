@@ -75,3 +75,9 @@ MODE MANUAL DAN PENASIHAT AI
 - Penasihat AI: tombol "Penasihat" > Salin itinerary untuk AI > tempel ke chat Claude > tempel balasannya > Baca usulan > Terapkan atau Abaikan satu per satu.
 - Penasihat hanya mengusulkan. Perubahan baru terjadi saat Anda menekan Terapkan. Tempat di luar data aplikasi ditandai dan tidak bisa diterapkan.
 - Tombol Urungkan di notifikasi dihapus. Perbaiki dengan drag atau Rapikan urutan.
+
+ASISTEN (tipe C)
+- Tombol "Asisten": ketik rencana (mis. "hari pertama di area Sanur"). Asisten bertanya minat dan jam mulai lewat tombol, lalu langsung mengisi tab Itinerary.
+- Jika hari itu sudah berisi, asisten bertanya: timpa atau tambahkan. Jika data area kurang, asisten menawarkan unduh data sekitar area itu.
+- Asisten saat ini berbasis aturan (bukan AI). Otaknya ada di js/asisten.js (objek BRAIN) dan bisa diganti AI tanpa mengubah tampilan.
+- Panel Penasihat lama masih ada di bagian bawah obrolan ("Cara manual").
