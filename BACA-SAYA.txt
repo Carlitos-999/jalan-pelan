@@ -81,3 +81,12 @@ ASISTEN (tipe C)
 - Jika hari itu sudah berisi, asisten bertanya: timpa atau tambahkan. Jika data area kurang, asisten menawarkan unduh data sekitar area itu.
 - Asisten saat ini berbasis aturan (bukan AI). Otaknya ada di js/asisten.js (objek BRAIN) dan bisa diganti AI tanpa mengubah tampilan.
 - Panel Penasihat lama masih ada di bagian bawah obrolan ("Cara manual").
+
+REFACTOR PERJALANAN (versi 2 data)
+- Itinerary kini milik "Perjalanan", bukan area. Satu perjalanan boleh memuat tempat dari banyak area.
+- Setiap tempat di itinerary membawa salinan datanya sendiri, jadi aman walau area dihapus atau diperbarui.
+- Area unduhan adalah katalog pencarian. Unduh area yang sama (nama sama atau pusat dalam 15 km) memperbarui area itu, bukan membuat salinan.
+- Itinerary lama otomatis diubah menjadi perjalanan terpisah (satu per area yang berisi). Area kembar digabung.
+- Salinan data lama disimpan di penyimpanan browser (kunci jp1_v1_backup) sebagai cadangan.
+- Cuaca diambil per lokasi tiap hari.
+- Data contoh bawaan (Bali, Kyoto) disembunyikan setelah Anda punya area unduhan sendiri.
