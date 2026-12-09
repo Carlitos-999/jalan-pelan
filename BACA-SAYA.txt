@@ -96,3 +96,6 @@ HARI BISA DIBUKA-TUTUP DAN CUACA OTOMATIS
 - Saat aplikasi dibuka: hari yang sama dengan tanggal hari ini (jika perjalanan sedang berlangsung), jika tidak hari pertama. Hari yang baru diubah atau ditambah otomatis terbuka.
 - Judul hari menampilkan tanggal (mis. "Sel, 10 Feb"), jumlah tempat, waktu di jalan, dan peluang hujan.
 - Cuaca diambil otomatis saat tanggal mulai diisi (maksimal 14 hari). Aplikasi hanya menampilkan saran ("Hujan berisiko di N tempat outdoor. [Sesuaikan urutan]"), tidak mengubah urutan sendiri.
+
+TOMBOL - (KURANGI HARI)
+- Menghapus hari terakhir beserta tempatnya. Tempat tidak dipindahkan ke hari lain. Jika hari terakhir berisi, ada konfirmasi. Hari kosong dihapus langsung. Minimal 1 hari.
