@@ -90,3 +90,9 @@ REFACTOR PERJALANAN (versi 2 data)
 - Salinan data lama disimpan di penyimpanan browser (kunci jp1_v1_backup) sebagai cadangan.
 - Cuaca diambil per lokasi tiap hari.
 - Data contoh bawaan (Bali, Kyoto) disembunyikan setelah Anda punya area unduhan sendiri.
+
+HARI BISA DIBUKA-TUTUP DAN CUACA OTOMATIS
+- Tiap hari berupa bilah dengan panah: ketuk untuk membuka atau menutup. Banyak hari boleh terbuka. Pilihan tersimpan per perjalanan. "Buka semua / Tutup semua" tersedia di atas daftar.
+- Saat aplikasi dibuka: hari yang sama dengan tanggal hari ini (jika perjalanan sedang berlangsung), jika tidak hari pertama. Hari yang baru diubah atau ditambah otomatis terbuka.
+- Judul hari menampilkan tanggal (mis. "Sel, 10 Feb"), jumlah tempat, waktu di jalan, dan peluang hujan.
+- Cuaca diambil otomatis saat tanggal mulai diisi (maksimal 14 hari). Aplikasi hanya menampilkan saran ("Hujan berisiko di N tempat outdoor. [Sesuaikan urutan]"), tidak mengubah urutan sendiri.
