@@ -99,3 +99,10 @@ HARI BISA DIBUKA-TUTUP DAN CUACA OTOMATIS
 
 TOMBOL - (KURANGI HARI)
 - Menghapus hari terakhir beserta tempatnya. Tempat tidak dipindahkan ke hari lain. Jika hari terakhir berisi, ada konfirmasi. Hari kosong dihapus langsung. Minimal 1 hari.
+
+SEARCH PER HARI, KARTU KE HARI TERTUTUP, ASISTEN HARI LAIN
+- Di setiap hari yang terbuka ada kolom "Cari tempat atau area". Mencari di data Anda dan online (butuh internet). Hasil online bisa ditambahkan sebagai tempat kustom (tanpa jam buka dan biaya), atau "Sekitar sini" untuk melihat tempat di sekitarnya. Jika data sekitar sedikit, ada tombol unduh data.
+- Tombol "+ Tempat" global dihapus.
+- Kartu dan singgahnya bisa ditarik ke bilah hari yang tertutup. Hari itu terbuka otomatis.
+- Asisten "Susun hari lain" kini menampilkan pengaturan yang dipakai (area, minat, jam) dan bertanya sebelum menyusun.
+- Unduh area yang berdekatan (dalam 15 km) digabung ke area yang ada, tidak menimpa.
