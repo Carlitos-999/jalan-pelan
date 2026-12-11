@@ -106,3 +106,6 @@ SEARCH PER HARI, KARTU KE HARI TERTUTUP, ASISTEN HARI LAIN
 - Kartu dan singgahnya bisa ditarik ke bilah hari yang tertutup. Hari itu terbuka otomatis.
 - Asisten "Susun hari lain" kini menampilkan pengaturan yang dipakai (area, minat, jam) dan bertanya sebelum menyusun.
 - Unduh area yang berdekatan (dalam 15 km) digabung ke area yang ada, tidak menimpa.
+
+WADAH HARI
+- Header hari (panah, tanggal, ringkasan), kolom cari, kartu tempat, jarak, dan tombol Rapikan/Kosongkan hari kini berada dalam satu wadah per hari.
