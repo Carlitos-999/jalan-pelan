@@ -109,3 +109,9 @@ SEARCH PER HARI, KARTU KE HARI TERTUTUP, ASISTEN HARI LAIN
 
 WADAH HARI
 - Header hari (panah, tanggal, ringkasan), kolom cari, kartu tempat, jarak, dan tombol Rapikan/Kosongkan hari kini berada dalam satu wadah per hari.
+
+ATRIBUSI SUMBER DATA
+- Footer di tiap tab: data tempat dan pencarian lokasi © OpenStreetMap contributors (ODbL, tautan ke openstreetmap.org/copyright). Cuaca: "Weather data by Open-Meteo.com" (CC BY 4.0), juga tampil di samping prakiraan tiap hari.
+- Hasil pencarian online mencantumkan kredit OpenStreetMap. Tab Info memuat bagian "Tentang data". Berkas cadangan memuat teks lisensi.
+- Open-Meteo gratis hanya untuk penggunaan non-komersial. Jika aplikasi dipakai komersial, perlu paket berbayar.
+- Jika kelak memakai Wikipedia atau sumber lain, tambahkan atribusinya di sini.
