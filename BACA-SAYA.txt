@@ -115,3 +115,13 @@ ATRIBUSI SUMBER DATA
 - Hasil pencarian online mencantumkan kredit OpenStreetMap. Tab Info memuat bagian "Tentang data". Berkas cadangan memuat teks lisensi.
 - Open-Meteo gratis hanya untuk penggunaan non-komersial. Jika aplikasi dipakai komersial, perlu paket berbayar.
 - Jika kelak memakai Wikipedia atau sumber lain, tambahkan atribusinya di sini.
+
+SKEMA DATA TEMPAT (v3)
+Tempat tetap berupa daftar 13 nilai (nama, area, lat, lng, kategori, durasi, buka, tutup, biaya, waktu, skor, tips, kunci-area), ditambah objek data kaya di posisi ke-14 (p[13]):
+  id (sumber:tipe/id, mis. osm:node/123), src (osm|kustom), t (waktu data diambil),
+  oh (teks jam buka asli), hrs (jam per hari: 7 elemen Senin-Minggu, tiap elemen = daftar [buka,tutup] dalam menit, [] = tutup),
+  fee ({k:"f"|"p", t:"teks biaya"}), d (deskripsi), w (situs), tl (telepon), a (akses kursi roda), wd/wp (id Wikidata/Wikipedia), ad (alamat jalan).
+Nilai teks dari OSM disimpan mentah dan harus di-esc saat ditampilkan.
+Catatan pribadi per tempat akan disimpan di item itinerary (bukan di data tempat).
+Area lama tanpa data kaya terisi saat diperbarui. Itinerary otomatis menyinkronkan salinan tempat dengan katalog yang lebih baru.
+Peringatan "tutup pada hari X" muncul bila tanggal mulai diisi dan jam buka per hari diketahui. Hari yang tidak disebut dalam jam buka OSM dianggap tutup.
