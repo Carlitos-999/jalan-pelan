@@ -125,3 +125,8 @@ Nilai teks dari OSM disimpan mentah dan harus di-esc saat ditampilkan.
 Catatan pribadi per tempat akan disimpan di item itinerary (bukan di data tempat).
 Area lama tanpa data kaya terisi saat diperbarui. Itinerary otomatis menyinkronkan salinan tempat dengan katalog yang lebih baru.
 Peringatan "tutup pada hari X" muncul bila tanggal mulai diisi dan jam buka per hari diketahui. Hari yang tidak disebut dalam jam buka OSM dianggap tutup.
+
+PANEL INFO PER TEMPAT
+- Ketuk nama tempat atau baris info di kartu ("Tutup hari Minggu · IDR 50000 ›") untuk membuka panel: ringkasan, jam buka seminggu (hari kunjungan disorot), deskripsi, kontak dan tautan, waktu terbaik dan saran persiapan (perkiraan umum berlabel), catatan pribadi, serta sumber dan umur data.
+- Catatan pribadi disimpan di item itinerary dan tampil sebagai chip "Catatan" di kartu.
+- Area lama tanpa data kaya menampilkan "Data lama tanpa rincian". Perbarui area di tab Area untuk melengkapi.
