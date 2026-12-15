@@ -130,3 +130,9 @@ PANEL INFO PER TEMPAT
 - Ketuk nama tempat atau baris info di kartu ("Tutup hari Minggu · IDR 50000 ›") untuk membuka panel: ringkasan, jam buka seminggu (hari kunjungan disorot), deskripsi, kontak dan tautan, waktu terbaik dan saran persiapan (perkiraan umum berlabel), catatan pribadi, serta sumber dan umur data.
 - Catatan pribadi disimpan di item itinerary dan tampil sebagai chip "Catatan" di kartu.
 - Area lama tanpa data kaya menampilkan "Data lama tanpa rincian". Perbarui area di tab Area untuk melengkapi.
+
+TANGGAL MULAI DAN SELESAI
+- Baris Perjalanan: dropdown lalu tiga ikon (Baru, Ubah nama, Hapus).
+- Mulai dan Selesai (label di atas kolom). Durasi tidak lagi berupa kolom: tampil sebagai teks "Total itinerary N hari". Mengisi Selesai menambah atau memperpendek hari (memperpendek yang berisi tempat meminta konfirmasi). Maksimal 14 hari.
+- Tanpa tanggal mulai, Selesai nonaktif dan hari diatur dengan tombol - dan +.
+- Peringatan jam tutup untuk satu tempat kini tampil di dalam kartu tempat itu. Peringatan tingkat hari tetap di atas daftar kartu.
