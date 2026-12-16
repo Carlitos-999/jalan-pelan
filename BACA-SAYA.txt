@@ -136,3 +136,10 @@ TANGGAL MULAI DAN SELESAI
 - Mulai dan Selesai (label di atas kolom). Durasi tidak lagi berupa kolom: tampil sebagai teks "Total itinerary N hari". Mengisi Selesai menambah atau memperpendek hari (memperpendek yang berisi tempat meminta konfirmasi). Maksimal 14 hari.
 - Tanpa tanggal mulai, Selesai nonaktif dan hari diatur dengan tombol - dan +.
 - Peringatan jam tutup untuk satu tempat kini tampil di dalam kartu tempat itu. Peringatan tingkat hari tetap di atas daftar kartu.
+
+RAPIKAN SEBAGAI PENYUSUN RUTE, GEMBOK DIHAPUS, IKON PENGHAPUS
+- "Rapikan urutan" mencari susunan terbaik: waktu tempuh paling kecil, tidak melewati jam tutup atau hari tutup, dan menghormati waktu hari (pagi, siang, sore). Singgah tetap menempel pada induknya. Hasil selalu sama untuk tempat yang sama. Pesan: "Diurutkan ulang: 39 mnt menjadi 32 mnt di jalan." atau "Urutan sudah rapi."
+- Saran otomatis, Asisten, dan penambahan tempat memakai penyusun yang sama.
+- Gembok dihapus. Tanda terkunci pada data lama dibersihkan saat aplikasi dibuka.
+- "Kosongkan hari" kini ikon penghapus di ujung kanan judul hari (hanya tampil saat hari terbuka dan berisi).
+- Saran otomatis tidak lagi mengosongkan itinerary bila tidak ada data tempat dalam 40 km dari titik acuan (misalnya GPS jauh dari area): muncul pesan dan itinerary tidak diubah.
