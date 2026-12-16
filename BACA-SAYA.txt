@@ -143,3 +143,10 @@ RAPIKAN SEBAGAI PENYUSUN RUTE, GEMBOK DIHAPUS, IKON PENGHAPUS
 - Gembok dihapus. Tanda terkunci pada data lama dibersihkan saat aplikasi dibuka.
 - "Kosongkan hari" kini ikon penghapus di ujung kanan judul hari (hanya tampil saat hari terbuka dan berisi).
 - Saran otomatis tidak lagi mengosongkan itinerary bila tidak ada data tempat dalam 40 km dari titik acuan (misalnya GPS jauh dari area): muncul pesan dan itinerary tidak diubah.
+
+
+v28
+- Jam mulai bisa diatur per perjalanan (bawaan 09.30) dan per hari, 06.00-13.00. Mulai 12.00 atau lebih tidak diberi istirahat siang.
+- Catatan di kartu bila jadwal bentrok dengan tips pagi/sore. Saran otomatis tidak menggabung dua tempat sunset dalam sehari.
+- Lokasi, perjalanan, dan tanggal dilipat jadi satu ringkasan.
+- Teks "+ Tempat" yang usang diganti.
