@@ -154,3 +154,9 @@ v28
 v29
 - Ringkasan lipat dan "Jam mulai bawaan" dihapus. Jam mulai diatur per hari (awal 09.30).
 - Pilihan GPS/Area menjadi sakelar.
+
+v30
+- Label mode "Area" pada sakelar menjadi "Pilih Manual".
+
+v31
+- Sakelar GPS / Pilih Manual dipindah ke kanan judul.
