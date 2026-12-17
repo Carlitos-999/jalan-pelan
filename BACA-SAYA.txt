@@ -165,3 +165,7 @@ v32
 - GPS lebih dari 100 km dari tempat perjalanan: pencarian dan saran berpusat di perjalanan.
 - Riwayat versi (15 terakhir) dengan tombol Pulihkan.
 - Bagikan itinerary ke WhatsApp atau salin teks.
+
+v33
+- "Tambah tempat" pindah ke bawah tempat terakhir di tiap hari.
+- "Rapikan urutan" menjadi ikon di judul hari (muncul bila ada 2 tempat atau lebih).
