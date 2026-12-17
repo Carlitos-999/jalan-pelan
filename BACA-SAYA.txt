@@ -178,3 +178,6 @@ v35
 - Hari muncul setelah tanggal Mulai dan Selesai diisi.
 - Perubahan yang belum disimpan tetap ada sebagai draf; pindah itinerary menanyakan Simpan/Buang/Batal.
 - Saat dibuka: draf, atau itinerary yang mencakup hari ini, atau halaman kosong.
+
+v36
+- Saran otomatis hanya melengkapi (maks. 3 per hari, singgah tidak dihitung), tidak mengganti pilihan Anda dan tidak mengulang tempat.

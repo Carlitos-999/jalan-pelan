@@ -187,9 +187,19 @@ function rapikan(d){var day=S.days[d];if(day.length<2){toast="Urutan sudah rapi.
 function genOk(){var ref=aref();return P.some(function(p){return!isCl(p)&&hv([0,0,ref[0],ref[1]],p)<=40})}
 function addP(p){var bi=0,bc=1e9;S.days.forEach(function(d,i){var c=d.length?d.reduce(function(s,x){return s+hv(PL(x),p)},0)/d.length:14;c+=d.length*7+(d.length>=3?100:0);if(c<bc){bc=c;bi=i}});
 S.days[bi].push({p:p.slice(),pin:false});optim(S.days[bi]);openDay(bi);return bi}
-function gen(){var n=S.days.length||3,ref=aref(),pool=P.filter(function(p){return!isCl(p)&&hv([0,0,ref[0],ref[1]],p)<=40}).sort(function(a,b){return b[10]-a[10]}),days=[];
-for(var d=0;d<n;d++){var g=[];if(pool.length){var si=pool.findIndex(function(p){return!oh(p,d).c});if(si<0)si=0;var s=pool.splice(si,1)[0];g.push(s);while(g.length<3&&pool.length){var bi=-1,bd=1e9;pool.forEach(function(p,j){if(oh(p,d).c||sunset(p)&&g.some(sunset))return;var x=hv(s,p);if(x<bd){bd=x;bi=j}});if(bi<0||bd>25)break;g.push(pool.splice(bi,1)[0])}}
-var dd=g.map(function(p){return{p:p.slice(),pin:false}});optim(dd,d);days.push(dd)}S.days=days;S.op=days.map(function(){return true})}
+var gmsg="";
+function gen(){var ref=aref(),n=S.days.length||3,added=0,short=0,u={};while(S.days.length<n)S.days.push([]);
+S.days.forEach(function(d){d.forEach(function(x){u[pk(PL(x))]=1})});
+var pool=P.filter(function(p){return!isCl(p)&&!u[pk(p)]}).sort(function(a,b){return b[10]-a[10]});
+function near(p){return hv([0,0,ref[0],ref[1]],p)<=40}
+function fill(day,d){var g=day.filter(function(x){return!x.s}).map(PL),c=g.length,had=day.length;if(c>=3)return;
+if(!g.length&&had)g=day.map(PL);
+if(!g.length){var si=pool.findIndex(function(p){return near(p)&&!oh(p,d).c});if(si<0){short++;return}var s=pool.splice(si,1)[0];g.push(s);day.push({p:s.slice(),pin:false});c++;added++}
+while(c<3){var bi=-1,bd=1e9;pool.forEach(function(p,j){if(oh(p,d).c||sunset(p)&&g.some(sunset))return;var x=Math.min.apply(null,g.map(function(q){return hv(q,p)}));if(x<bd){bd=x;bi=j}});if(bi<0||bd>25){short++;break}var q=pool.splice(bi,1)[0];g.push(q);day.push({p:q.slice(),pin:false});c++;added++}
+if(day.length>had)optim(day,d)}
+S.days.forEach(function(day,d){if(day.length)fill(day,d)});
+S.days.forEach(function(day,d){if(!day.length)fill(day,d)});
+gmsg=(added?added+" tempat ditambahkan.":short?"Tidak ada tempat tambahan di sekitar.":"Semua hari sudah terisi.")+(added&&short?" Sebagian hari belum penuh karena data tempat di sekitar kurang.":"")}
 function used(){var u={};S.days.forEach(function(d){d.forEach(function(x){if(!x.s)u[pk(PL(x))]=1})});return u}
 function fh(m){return m<60?m+" mnt":Math.floor(m/60)+" j "+(m%60)+" mnt"}
 function tinfo(p,o){o=o||S.pos;var km=hv([0,0,o[0],o[1]],p)*1.35,md=MD[p[12]]||MD.generic;var L=md.m.filter(function(x){return!x.x||km<=x.x}).map(function(x){var c=x.f(km);return{n:x.n,p:x.p,m:Math.round(km/x.sp*60+x.o),c:c==null?"cek lokasi":c?md.c(c):"Gratis"}});var b=L.slice().sort(function(a,b){return a.m-b.m})[0];var d=L.filter(function(x){return!x.p}).sort(function(a,b){return a.m-b.m})[0];return{km:km,L:L,b:b,d:d}}
@@ -687,7 +697,7 @@ if(a=="wall"){wall();return}if(a=="loc"){locSheet=true;R();return}if(a=="lx"){lo
 if(a=="psearch"){psearch();return}
 if(a=="ppick"){var rr=ps.res[i];if(rr){setPt(rr.la,rr.lo,1);ps.res=[];pmsg="Titik diatur: "+rr.n;R()}return}
 if(a=="mz"){mapZoom(b.dataset.v);return}
-if(a=="gen"){if(!genOk()){toast="Tidak ada data tempat dalam 40 km dari titik acuan. Pilih mode Pilih Manual, atau unduh area lewat kolom cari atau Asisten.";R();return}if(S.days.some(function(d){return d.length})){cfd={t:"gen"};R()}else mut(gen,"Saran otomatis dibuat.");return}
+if(a=="gen"){if(!genOk()){toast="Tidak ada data tempat dalam 40 km dari titik acuan. Pilih mode Pilih Manual, atau unduh area lewat kolom cari atau Asisten.";R();return}mut(gen);toast=gmsg;R();return}
 if(a=="dsearch"){bp={k:"add",cat:"wisata",rad:10,td:d,day:1,msg:"",q:"",lr:[],on:[],ar:[],ctr:null,cn:""};R();return}
 if(a=="bq"){dsrch();return}
 if(a=="bl"){var r1=bp.lr[i];if(r1)dadd(r1.p,r1.m!="main");return}
