@@ -150,3 +150,7 @@ v28
 - Catatan di kartu bila jadwal bentrok dengan tips pagi/sore. Saran otomatis tidak menggabung dua tempat sunset dalam sehari.
 - Lokasi, perjalanan, dan tanggal dilipat jadi satu ringkasan.
 - Teks "+ Tempat" yang usang diganti.
+
+v29
+- Ringkasan lipat dan "Jam mulai bawaan" dihapus. Jam mulai diatur per hari (awal 09.30).
+- Pilihan GPS/Area menjadi sakelar.
