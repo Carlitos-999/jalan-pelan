@@ -194,3 +194,6 @@ v39
 v40
 - Penginapan memakai nama (dari hasil cari alamat atau diketik), bukan koordinat.
 - Kolom tanggal memakai ikon kalender, bukan panah.
+
+v41
+- Penginapan: cari, Pilih, tentukan Mulai Hari, lalu Jadikan penginapan. Nama otomatis dari hasil pencarian atau tautan Google Maps dan tidak diedit di sini; titik tanpa nama punya tombol Ubah nama di daftar.
