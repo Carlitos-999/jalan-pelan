@@ -204,3 +204,13 @@ v42
 
 v43
 - Urutan atas: GPS, itinerary tersimpan, tanggal, penginapan (satu baris untuk satu hotel).
+
+v44
+- Kerangka baru: bilah bawah 4 tab (Timeline, Peta, Sekitar, Basecamp). Tab Area dan Info lama pindah ke bagian bawah tab Sekitar (Data area, Info lokal dan cuaca). Tombol "+" tengah dihapus.
+- Header tetap di atas: judul dan nama itinerary (ketuk untuk ubah nama), tombol Bagikan, chip lokasi (ketuk untuk GPS / Pilih Manual / Atur titik), tombol Simpan (titik kuning = belum disimpan), Memuat data, Hapus (konfirmasi menyebut nama). Tanggal Mulai/Selesai hanya di Timeline.
+- Memuat data: daftar itinerary, Rencana baru, Riwayat versi, ekspor/impor cadangan. Dropdown itinerary lama dan sakelar GPS lama dihapus.
+- Timeline: tab hari (satu hari tampil), kartu Basecamp hari ini. Penginapan lengkap ada di tab Basecamp.
+- Sekitar: tempat terdekat dari basecamp hari terpilih (maks. 25 km) dengan filter kategori dan tombol + Tambah ke hari terpilih.
+- Peta: skema rute hari terpilih (offline, tanpa latar jalan) plus tautan Google Maps.
+- Harga disembunyikan di tampilan (data tetap tersimpan). Kartu ringkasan biaya belum dibuat.
+- Berkas baru: js/shell.js. Cache: jalan-pelan-v44.
