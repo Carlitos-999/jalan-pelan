@@ -187,3 +187,10 @@ v37
 
 v38
 - Beberapa penginapan per itinerary, masing-masing "mulai Hari N". Hari pindah: hotel lama, hotel baru (check-in 45 mnt / titip koper 15 mnt), wisata, kembali ke hotel baru.
+
+v39
+- Layar "Hari ini": tujuan berikutnya, Navigasi, Selesai lanjut, Lewati, Batalkan. Muncul otomatis bila hari ini masuk itinerary tersimpan.
+
+v40
+- Penginapan memakai nama (dari hasil cari alamat atau diketik), bukan koordinat.
+- Kolom tanggal memakai ikon kalender, bukan panah.
