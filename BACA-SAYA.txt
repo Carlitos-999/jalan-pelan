@@ -201,3 +201,6 @@ v41
 v42
 - Penginapan dipisah dari Atur titik: panel Penginapan dengan toggle "lebih dari 1". Tombol Atur/Ganti per hari, hari tanpa hotel ikut hari sebelumnya.
 - Saran otomatis di hari kosong memilih tempat dalam 15 km dari penginapan hari itu.
+
+v43
+- Urutan atas: GPS, itinerary tersimpan, tanggal, penginapan (satu baris untuk satu hotel).
