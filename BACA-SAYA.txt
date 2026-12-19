@@ -226,3 +226,11 @@ v45
 - Label "Terbuka" di kartu tempat outdoor bila hari terpilih diperkirakan hujan (peluang 50% atau lebih). Hanya petunjuk, tidak memfilter.
 - Popup Ganti/Singgah (dari kartu tempat) dan Isi waktu tidak berubah.
 - Cache: jalan-pelan-v45.
+
+v46
+- Satu daftar bersama untuk tab Sekitar, popup Tambah tempat, dan popup Ganti. Tempat utama dan singgah tercampur, urut terdekat, kartu seragam.
+- Dropdown kategori tetap dan lengkap dengan jumlah, mis. "Kafe (0)". Kategori kosong tetap tampil.
+- Radius bertahap: 0,5 / 1 / 2 / 3 / 5 / 10 / 20 / 30 / 50 km. Sekitar kini punya pengatur radius (awal 30 km, sebelumnya tetap 25 km).
+- Popup Ganti: acuan = tempat yang diganti (awal 2 km). Tempat utama menggantikan tempat, singgah bisa menggantikan atau ditambah (+ Singgah). Tanda tutup/renovasi tetap ada.
+- Bila data singgah belum diunduh: catatan dan tombol "Unduh data singgah" muncul di Sekitar, Tambah tempat, dan Ganti.
+- Cache: jalan-pelan-v46.
