@@ -219,3 +219,10 @@ v44a
 - Perbaikan: Timeline kini hanya menampilkan hari yang dipilih di tab hari (sebelumnya semua hari tampil bertumpuk, jadi memilih Hari 3 tetap terlihat Hari 1).
 - Tombol "Waktu kosong" di atas dihapus (fungsinya sudah terwakili Tambah tempat). Tombol "Isi waktu" di celah jadwal tetap ada.
 - Cache: jalan-pelan-v44a.
+
+v45
+- Popup "Tambah tempat" dirombak: daftar memakai kartu yang sama dengan tab Sekitar (kategori, jarak, nama, alamat, + Tambah), satu daftar untuk tempat utama dan singgah, urut terdekat.
+- Chip kategori diganti dropdown (isi sama dengan Sekitar). Chip "Dalam ruangan" dihapus. Slider radius 1-50 km. Kolom cari tetap.
+- Label "Terbuka" di kartu tempat outdoor bila hari terpilih diperkirakan hujan (peluang 50% atau lebih). Hanya petunjuk, tidak memfilter.
+- Popup Ganti/Singgah (dari kartu tempat) dan Isi waktu tidak berubah.
+- Cache: jalan-pelan-v45.

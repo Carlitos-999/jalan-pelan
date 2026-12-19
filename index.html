@@ -133,6 +133,9 @@ nav button{display:flex;flex-direction:column;align-items:center;justify-content
 .rl{display:block;text-align:center;padding:12px;border:2px solid var(--sea);border-radius:12px;font-weight:700;text-decoration:none;color:inherit}
 .dlg .seg button{flex:1}
 .btnl{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.chip.sg{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.chip.op{background:var(--warn);color:var(--warnT)}
+#sheet select{max-width:60%}
 </style></head><body>
 <header id="top"></header><div id="app"></div><div id="msg"></div><div id="sheetbox"></div>
 <nav id="nav"></nav>
@@ -428,7 +431,7 @@ function legH(a,b,tr){var t=tinfo(b,[a[2],a[3]]);return'<details class="tx tr"><
 function cll(){var k=ckeys();if(!k.length)return"";return'<div class="dh"><h2 style="font-size:18px">Ditandai tutup</h2></div>'+k.map(function(x,i){return'<div class="pl"><div class="sp"><b>'+(S.cl[x].n||"")+'</b><div class="mut">'+({trip:"selama perjalanan",day:"hari ini saja",perm:"permanen"})[S.cl[x].m]+'</div></div><button data-a="bu" data-i="'+i+'">Batalkan</button></div>'}).join("")}
 function rl(k){return k<1?Math.round(k*1000)+" m":String(k).replace(".",",")+" km"}
 function bsheet(){var o=bp,h='<div id="sheet" data-a="bx"><div><div class="row"><h2 style="margin:0;font-size:20px" class="sp">'+(o.k=="rep"?"Ganti atau tambah singgah":o.k=="add"?"Tambah tempat":o.k=="gap"?"Isi waktu kosong":"Waktu kosong")+'</h2><button class="ic" data-a="bx" aria-label="Tutup">'+IC.x+"</button></div>"+(o.msg?'<p class="mut">'+o.msg+"</p>":"");
-if(o.k=="add")h+=sbox();
+if(o.k=="add")return h+sbox()+addBody(o)+"</div></div>";
 if(!B.length&&!(o.k=="add"&&o.cat=="wisata")){var dd={bk:Object.keys(D).some(function(k){return D[k].t&&D[k].bk&&D[k].bk.length})};return h+'<p class="mut">'+(dd.bk?"Tidak ada kafe atau rekreasi di sekitar tempat wisata area ini.":"Data kafe dan rekreasi untuk area ini belum diunduh di perangkat ini.")+'</p><button class="pri" data-a="gbk"'+(busy?" disabled":"")+">"+(dd.bk?"Unduh ulang":"Unduh sekarang")+"</button>"+(o.k=="add"?'<div class="fl" style="margin-top:10px">'+[["wisata","Wisata"]].map(function(c){return'<button data-a="bc" data-v="wisata">Wisata</button>'}).join("")+"</div>":"")+(amsg?'<p class="mut">'+amsg+"</p>":"")+"</div></div>"}
 if(o.k=="free"&&!S.pos)return h+'<p class="mut">Lokasi belum tersedia. Aktifkan GPS atau pilih mode Pilih Manual.</p></div></div>';
 if(o.k=="free"&&far())h+='<div class="fl">'+bt("bnear","1","Dekat posisi saya",o.near)+"</div>";
@@ -801,16 +804,29 @@ return h+'<p class="mut" style="margin:14px 0 6px">Lainnya</p><div class="row" s
 function locdlg(){var g=S.mode=="gps";return'<div id="sheet" class="dlg" data-a="cfn"><div role="dialog" aria-label="Lokasi"><div class="row"><b class="sp" style="font-size:18px">Lokasi</b><button class="ic" data-a="cfn" aria-label="Tutup">'+IC.x+'</button></div><div class="fl seg"><button class="'+(g?"on":"")+'" data-a="mgps">GPS</button><button class="'+(g?"":"on")+'" data-a="marea">Pilih Manual</button></div><p class="mut" style="margin:6px 0"><b>'+(g?(S.gp?"GPS aktif"+(S.acc?" (±"+S.acc+" m)":""):"GPS belum ada lokasi"):(S.cp?"Titik kustom":"Pusat perjalanan"))+"</b><br>"+(S.pos?S.pos[0].toFixed(4)+", "+S.pos[1].toFixed(4):"Ketuk GPS untuk mengambil lokasi.")+(geoMsg?" "+geoMsg:"")+"</p>"+(g?'<button data-a="geo">Ambil lokasi lagi</button>':'<button data-a="loc">Atur titik</button>')+sug()+"</div></div>"}
 function secBtn(k,t,body){var o=!!SEC[k];return'<div class="sec"><button class="secb" data-a="sec" data-v="'+k+'" aria-expanded="'+o+'"><span class="sp">'+t+'</span><span class="chv" style="transform:rotate('+(o?90:0)+'deg)">'+IC.chev+"</span></button>"+(o?'<div class="secc">'+body()+"</div>":"")+"</div>"}
 function catLbl(c){return c?c.charAt(0).toUpperCase()+c.slice(1):c}
-function nearList(){var di=ad(),ih=innAt(di),rc=ih?ih.p:aref(),a=[0,0,rc[0],rc[1]],uu=used(),ex={};S.days.forEach(function(d){d.forEach(function(x){if(x.s)ex[pk(PL(x))]=1})});var L=[],cats={};
-P.forEach(function(b){if(uu[pk(b)]||isCl(b))return;var km=hv(a,b);if(km<=25){L.push({p:b,km:km,sg:0});cats[b[4]]=1}});
-B.forEach(function(b){if(ex[pk(b)]||isCl(b))return;var km=hv(a,b);if(km<=25){L.push({p:b,km:km,sg:1});cats[b[4]]=1}});
-L.sort(function(x,y){return x.km-y.km});return{L:L,cats:Object.keys(cats).sort(),ref:ih?hn(ih):(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan")}}
-function sekitar(){var di=ad(),nl=nearList(),h='<div class="row" style="margin:2px 0 6px"><h1 class="sp" style="margin:0;font-size:22px">'+IC2.sp+' Sekitar</h1><select id="skc" data-c="skat" aria-label="Filter kategori"><option value="semua">Semua kategori</option>'+nl.cats.map(function(c){return'<option value="'+esc(c)+'"'+(c==SKC?" selected":"")+">"+esc(catLbl(c))+"</option>"}).join("")+"</select></div>"+dayTabs(0)+'<p class="mut" style="margin:4px 0 10px">Terdekat dari '+esc(nl.ref)+". Tambah ke "+DAYN[di]+".</p>";
+function nearFrom(rc,rad){var a=[0,0,rc[0],rc[1]],uu=used(),ex={};S.days.forEach(function(d){d.forEach(function(x){if(x.s)ex[pk(PL(x))]=1})});var L=[],cats={};
+P.forEach(function(b,i){if(uu[pk(b)]||isCl(b))return;var km=hv(a,b);if(km<=rad){L.push({p:b,i:i,km:km,sg:0});cats[b[4]]=1}});
+B.forEach(function(b,i){if(ex[pk(b)]||isCl(b))return;var km=hv(a,b);if(km<=rad){L.push({p:b,i:i,km:km,sg:1});cats[b[4]]=1}});
+L.sort(function(x,y){return x.km-y.km});return{L:L,cats:Object.keys(cats).sort()}}
+function nearList(){var di=ad(),ih=innAt(di),rc=ih?ih.p:aref(),r=nearFrom(rc,25);r.ref=ih?hn(ih):(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan");return r}
+function rainy(di){var w=wday(di);return!!(w&&w.pp>=50)}
+function catSel(id,dc,cats,cur){var cs=cats.slice();if(cur!="semua"&&cs.indexOf(cur)<0)cs.push(cur);return'<select id="'+id+'" data-c="'+dc+'" aria-label="Filter kategori"><option value="semua">Semua kategori</option>'+cs.map(function(c){return'<option value="'+esc(c)+'"'+(c==cur?" selected":"")+">"+esc(catLbl(c))+"</option>"}).join("")+"</select>"}
+function pcard(x,btn,rain){var b=x.p,km=x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1).replace(".",",")+" km";
+return'<div class="scard"><div class="row" style="margin-bottom:4px"><span class="chip">'+esc(catLbl(b[4]))+"</span>"+(x.sg?'<span class="chip sg">Singgah</span>':"")+(rain&&outd(b)?'<span class="chip op">Terbuka</span>':"")+'<b class="sp" style="text-align:right;color:var(--sea);font-size:15px">'+km+'</b></div><b class="snm">'+b[0]+'</b><div class="mut">'+(b[1]||"")+", "+b[5]+' mnt</div><div class="row" style="justify-content:flex-end;margin-top:8px">'+btn+"</div></div>"}
+function sekitar(){var di=ad(),nl=nearList(),rain=rainy(di),h='<div class="row" style="margin:2px 0 6px"><h1 class="sp" style="margin:0;font-size:22px">'+IC2.sp+' Sekitar</h1>'+catSel("skc","skat",nl.cats,SKC)+"</div>"+dayTabs(0)+'<p class="mut" style="margin:4px 0 10px">Terdekat dari '+esc(nl.ref)+". Tambah ke "+DAYN[di]+"."+(rain?" Hari ini diperkirakan hujan, tempat bertanda Terbuka ada di luar ruangan.":"")+"</p>";
 SK=nl.L.filter(function(x){return SKC=="semua"||x.p[4]==SKC});var sh=SK.slice(0,40);
 if(!P.length&&!B.length)h+='<div class="warn">Belum ada data tempat di perangkat ini. Unduh area di bagian bawah halaman ini.</div>';else if(!sh.length)h+='<p class="mut">Tidak ada tempat dalam 25 km'+(SKC!="semua"?" untuk kategori ini":"")+". Unduh area lain di bagian bawah.</p>";
-sh.forEach(function(x,i){var b=x.p,km=x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1).replace(".",",")+" km";h+='<div class="scard"><div class="row" style="margin-bottom:4px"><span class="chip">'+esc(catLbl(b[4]))+"</span>"+(x.sg?'<span class="chip sg">Singgah</span>':"")+'<b class="sp" style="text-align:right;color:var(--sea);font-size:15px">'+km+"</b></div><b class=\"snm\">"+b[0]+'</b><div class="mut">'+(b[1]||"")+", "+b[5]+' mnt</div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="pri" style="flex:none" data-a="sadd" data-i="'+i+'">+ Tambah</button></div></div>'});
+sh.forEach(function(x,i){h+=pcard(x,'<button class="pri" style="flex:none" data-a="sadd" data-i="'+i+'">+ Tambah</button>',rain)});
 if(SK.length>40)h+='<p class="mut">Menampilkan 40 terdekat dari '+SK.length+". Pilih kategori untuk mempersempit.</p>";
 h+=secBtn("area","Data area (unduh untuk offline)",area)+secBtn("info","Info lokal dan cuaca",info);return h}
+function addBody(o){var kc=o.kc||"semua",lx=o.day?lastp(o.td):null,ih=o.day?innAt(o.td):null,rc=o.ctr||(lx?[lx[2],lx[3]]:ih?ih.p:aref()),rad=o.rad>=1?o.rad:10,nl=nearFrom(rc,rad),rain=o.day?rainy(o.td):false;
+var h='<p class="mut">Dekat '+(o.ctr?esc(o.cn):lx?lx[0]+" (tempat terakhir)":ih?esc(hn(ih))+" (penginapan)":(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan"))+(o.ctr?' <button class="lnk" data-a="bx2">kembali ke lokasi saya</button>':"")+"</p>"+dlOffer();
+h+='<div class="row" style="margin:6px 0">'+catSel("bkc","bkc",nl.cats,kc)+'<span class="mut sp" style="text-align:right">Radius <b id="rdv" style="color:var(--ink)">'+rl(rad)+'</b></span></div><input type="range" min="1000" max="50000" step="1000" value="'+Math.round(rad*1000)+'" data-c="brd" aria-label="Radius pencarian">';
+if(o.day)h+='<p class="mut" style="margin:6px 0">Ditambahkan ke '+DAYN[o.td]+(rain?". Hari ini diperkirakan hujan, tempat bertanda Terbuka ada di luar ruangan.":"")+"</p>";else h+='<div class="row" style="margin-top:8px"><span class="mut">Singgah ke</span><select data-c="btd">'+S.days.map(function(_,k){return'<option value="'+k+'"'+(k==o.td?" selected":"")+">"+DAYN[k]+"</option>"}).join("")+"</select></div>";
+var L=nl.L.filter(function(x){return kc=="semua"||x.p[4]==kc}),sh=L.slice(0,40);
+h+=sh.length?'<p class="mut">'+L.length+" tempat</p>":'<p class="mut">Tidak ada tempat'+(kc!="semua"?" untuk kategori ini":"")+" dalam "+rl(rad)+". Geser radius ke kanan.</p>";
+sh.forEach(function(x){h+=pcard(x,'<button class="pri" style="flex:none" data-a="bg" data-m="'+(x.sg?"sing":"main")+'" data-i="'+x.i+'">+ Tambah</button>',rain)});
+if(L.length>40)h+='<p class="mut">Menampilkan 40 terdekat. Pilih kategori atau kecilkan radius.</p>';return h}
 function peta(){var di=ad(),day=S.days[di]||[],h='<h1 style="margin:2px 0 6px;font-size:22px">'+IC2.map+" Peta</h1>"+dayTabs(0);
 if(!day.length){var c=innAt(di);return h+'<p class="mut" style="margin-top:12px">'+DAYN[di]+" masih kosong"+(c?" (basecamp: "+esc(hn(c))+")":"")+". Tambah tempat di tab Timeline atau Sekitar, lalu rutenya muncul di sini.</p>"}
 var s=sched(day,di),pts=[],names=[];if(s.from){pts.push({p:s.from,t:"b"});}
@@ -920,6 +936,7 @@ if(a=="cfy"){var cc=cfd;cfd=null;mut(function(){S.days[cc.d].splice(cc.i,1)},"Te
 if(a=="up"&&i>0)return mut(function(){var g=S.days[d];g.splice(i-1,0,g.splice(i,1)[0])});
 if(a=="dn"&&i<S.days[d].length-1)return mut(function(){var g=S.days[d];g.splice(i+1,0,g.splice(i,1)[0])})});
 document.addEventListener("change",function(e){var c=e.target.dataset.c;if(!c)return;
+if(c=="bkc"){bp.kc=e.target.value;R();return}
 if(c=="skat"){SKC=e.target.value;R();return}
 if(c=="st"){var sd0=+e.target.dataset.d,sv=+e.target.value;mut(function(){S.t0=S.t0||[];S.t0[sd0]=sv},"");return}
 if(false){var nx=+e.target.dataset.i,nv=e.target.value.trim().slice(0,40);setTimeout(function(){mut(function(){var l=inns();if(l[nx]&&nv)l[nx].n=nv;setInn(l)},"")},0);return}
