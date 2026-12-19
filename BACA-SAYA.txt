@@ -214,3 +214,8 @@ v44
 - Peta: skema rute hari terpilih (offline, tanpa latar jalan) plus tautan Google Maps.
 - Harga disembunyikan di tampilan (data tetap tersimpan). Kartu ringkasan biaya belum dibuat.
 - Berkas baru: js/shell.js. Cache: jalan-pelan-v44.
+
+v44a
+- Perbaikan: Timeline kini hanya menampilkan hari yang dipilih di tab hari (sebelumnya semua hari tampil bertumpuk, jadi memilih Hari 3 tetap terlihat Hari 1).
+- Tombol "Waktu kosong" di atas dihapus (fungsinya sudah terwakili Tambah tempat). Tombol "Isi waktu" di celah jadwal tetap ada.
+- Cache: jalan-pelan-v44a.
