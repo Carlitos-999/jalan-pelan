@@ -8,16 +8,19 @@ permissions:
   pages: write
 jobs:
   bangun:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: Pasang alat
         run: |
           sudo apt-get update
           sudo apt-get install -y osmium-tool
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install osmium==4.0.2
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --only-binary=:all: osmium==4.0.2
       - name: Unduh data Jawa
         run: curl -fL --retry 3 -o jawa.osm.pbf https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
       - name: Saring
