@@ -234,3 +234,11 @@ v46
 - Popup Ganti: acuan = tempat yang diganti (awal 2 km). Tempat utama menggantikan tempat, singgah bisa menggantikan atau ditambah (+ Singgah). Tanda tutup/renovasi tetap ada.
 - Bila data singgah belum diunduh: catatan dan tombol "Unduh data singgah" muncul di Sekitar, Tambah tempat, dan Ganti.
 - Cache: jalan-pelan-v46.
+
+v47
+- Penyimpanan data tempat pindah dari localStorage (batas sekitar 5 MB) ke IndexedDB. Berkas baru: js/store.js. Data lama dimigrasi otomatis saat pertama dibuka: ditulis ke IndexedDB, diverifikasi isinya sama persis, baru kunci lama (jp_areas, jp_bk) dihapus. Bila IndexedDB tidak tersedia atau verifikasi gagal, aplikasi memakai localStorage seperti sebelumnya.
+- Di penyimpanan, tempat berbentuk objek (id stabil, kategori, koordinat, sel grid 0,05 derajat, sumber). Di memori tetap larik lama, jadi tampilan tidak berubah. STORE.near(lat,lon,km,cb) siap dipakai v48.
+- Batas jumlah tempat dinaikkan saat IndexedDB aktif: wisata 40 menjadi 120 per unduhan (gabungan maks. 2000), cadangan 400 menjadi 700 (gabungan maks. 4000).
+- Itinerary mendapat id, waktu dibuat (ca), dan waktu diubah (ua) untuk sinkronisasi nanti.
+- Bagian Data area menampilkan jenis penyimpanan dan pemakaian. Teks "tab Itinerary" diperbaiki.
+- Cache: jalan-pelan-v47. Sebelum memasang: ekspor cadangan.
