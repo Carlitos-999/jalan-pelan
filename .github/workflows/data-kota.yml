@@ -11,12 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Pasang alat
         run: |
           sudo apt-get update
           sudo apt-get install -y osmium-tool
-          pip install osmium==4.0.2
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install osmium==4.0.2
       - name: Unduh data Jawa
         run: curl -fL --retry 3 -o jawa.osm.pbf https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
       - name: Saring
@@ -97,7 +98,7 @@ jobs:
               with open("data/index.json", "w", encoding="utf-8") as h:
                   json.dump(hasil, h, ensure_ascii=False)
           AKHIR
-          python bangun.py saring.osm.pbf
+          "$RUNNER_TEMP/venv/bin/python" bangun.py saring.osm.pbf
       - name: Simpan dan terbitkan
         env:
           GH_TOKEN: ${{ github.token }}
