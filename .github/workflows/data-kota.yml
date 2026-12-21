@@ -1,0 +1,110 @@
+name: Data kota
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 20 * * 0"
+permissions:
+  contents: write
+  pages: write
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang alat
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+          pip install osmium==4.0.2
+      - name: Unduh data Jawa
+        run: curl -fL --retry 3 -o jawa.osm.pbf https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
+      - name: Saring
+        run: osmium tags-filter jawa.osm.pbf nw/tourism nw/historic nw/leisure nw/natural nw/amenity nw/shop -o saring.osm.pbf
+      - name: Bangun file kota
+        run: |
+          cat > bangun.py <<'AKHIR'
+          import json, math, os, sys, datetime, osmium
+          # Tambah kota di sini. pusat = [lat, lon]
+          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30}]
+          SIMPAN = ("name","name:id","name:en","tourism","historic","leisure","natural","amenity","shop","opening_hours","website","contact:website","wikidata","wikipedia","fee","charge","description","description:id","phone","contact:phone","wheelchair","addr:street","addr:housenumber","addr:suburb")
+
+          def km(a, b, c, d):
+              x = math.radians(d - b) * math.cos(math.radians((a + c) / 2))
+              return 6371 * math.hypot(math.radians(c - a), x)
+
+          def wisata(t):
+              return (t.get("tourism") in ("attraction","museum","gallery","viewpoint","zoo","theme_park")
+                  or t.get("historic") in ("monument","castle","ruins","temple","shrine","archaeological_site","memorial")
+                  or t.get("leisure") in ("park","garden") or t.get("natural") in ("beach","peak","waterfall","hot_spring")
+                  or t.get("amenity") == "marketplace")
+
+          def singgah(t):
+              return (t.get("amenity") in ("cafe","spa") or t.get("shop") in ("mall","massage")
+                  or t.get("leisure") in ("park","garden","spa","sauna") or t.get("tourism") == "museum")
+
+          def baca(path, k):
+              la0, lo0 = k["pusat"]
+              for o in osmium.FileProcessor(path).with_locations():
+                  if not (o.is_node() or o.is_way()) or "name" not in o.tags:
+                      continue
+                  t = {x.k: x.v for x in o.tags}
+                  w, s = wisata(t), singgah(t)
+                  if not (w or s):
+                      continue
+                  if o.is_node():
+                      if not o.location.valid(): continue
+                      la, lo = o.location.lat, o.location.lon
+                  else:
+                      p = [(n.lat, n.lon) for n in o.nodes if n.location.valid()]
+                      if not p: continue
+                      a, b = zip(*p)
+                      la, lo = (min(a) + max(a)) / 2, (min(b) + max(b)) / 2
+                  d = km(la0, lo0, la, lo)
+                  if d <= k["radius_km"]:
+                      e = {"type": "node" if o.is_node() else "way", "id": o.id, "lat": round(la, 6), "lon": round(lo, 6),
+                           "tags": {x: t[x][:300] for x in SIMPAN if x in t}}
+                      yield e, w, s, d
+
+          def bangun(path, k, keluar="data"):
+              W, S = [], []
+              for e, w, s, d in baca(path, k):
+                  skor = (-len(e["tags"]), d)
+                  if w: W.append((skor, e))
+                  if s: S.append((skor, e))
+              grid = {}
+              for _, e in W:
+                  grid.setdefault((int(e["lat"] * 100), int(e["lon"] * 100)), []).append(e)
+              def dekat(e):
+                  a, b = int(e["lat"] * 100), int(e["lon"] * 100)
+                  return any(km(e["lat"], e["lon"], x["lat"], x["lon"]) <= 1
+                             for i in (-1, 0, 1) for j in (-1, 0, 1) for x in grid.get((a + i, b + j), []))
+              W = [e for _, e in sorted(W, key=lambda x: x[0])][:2000]
+              S = [e for _, e in sorted(S, key=lambda x: x[0]) if dekat(e)][:4000]
+              if len(W) < 20:
+                  sys.exit("Hasil terlalu sedikit (%d), file lama dipertahankan." % len(W))
+              os.makedirs(keluar, exist_ok=True)
+              hari = datetime.date.today().isoformat()
+              f = os.path.join(keluar, k["id"] + ".json")
+              with open(f, "w", encoding="utf-8") as h:
+                  json.dump(dict(k, tanggal=hari, wisata=W, singgah=S), h, ensure_ascii=False, separators=(",", ":"))
+              info = dict(k, tanggal=hari, n_wisata=len(W), n_singgah=len(S), byte=os.path.getsize(f))
+              print(info)
+              return info
+
+          if __name__ == "__main__":
+              hasil = [bangun(sys.argv[1], k) for k in KOTA]
+              with open("data/index.json", "w", encoding="utf-8") as h:
+                  json.dump(hasil, h, ensure_ascii=False)
+          AKHIR
+          python bangun.py saring.osm.pbf
+      - name: Simpan dan terbitkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add data
+          git commit -m "Perbarui data kota" || exit 0
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Terbitkan Pages secara manual bila data belum muncul."
