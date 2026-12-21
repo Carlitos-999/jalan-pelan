@@ -1,3 +1,5 @@
+v48k (21 Des 2026): data Jakarta siap unduh (data/jakarta.json, dibuat oleh .github/workflows/data-kota.yml); private.coffee jadi server Overpass utama.
+
 v48a (21 Des 2026): unduhan bertahap (wisata sampai 30 km, singgah 10 km), progres + Batal + Coba lagi, jeda 30 detik saat server membatasi, batas waktu permintaan, peringatan bila penyimpanan gagal. Format data tidak berubah.
 
 JALAN PELAN - versi PWA (bisa dipakai offline)
