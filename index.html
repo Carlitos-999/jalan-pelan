@@ -244,14 +244,15 @@ var cur=ev(order),imp=true,pass=0;while(imp&&pass++<5){imp=false;for(var i=0;i<o
 orders.forEach(function(o){var r=ev(o);if(r.c<best.c-1e-9)best=r});
 return{day:best.f,changed:best.f.some(function(x,i){return x!==day[i]})}}
 function rapikan(d){var day=S.days[d];if(day.length<2){toast="Urutan sudah rapi.";R();return}var r=routeOpt(day,d);if(!r.changed){toast="Urutan sudah rapi.";R();return}var t0=sched(day,d).tv;mut(function(){S.days[d]=r.day},"");var t1=sched(S.days[d],d).tv;toast=t1<t0?"Diurutkan ulang: "+t0+" mnt menjadi "+t1+" mnt di jalan.":"Diurutkan ulang menurut jam buka dan waktu hari.";R()}
-function genOk(){var ref=aref();return P.some(function(p){return!isCl(p)&&hv([0,0,ref[0],ref[1]],p)<=40})}
+function genOk(){var n=S.days.length||3;for(var d=0;d<n;d++){var r=dref(d);if(r&&P.some(function(p){return!isCl(p)&&hv([0,0,r[0],r[1]],p)<=40}))return true}return false}
+function genWhy(){var n=S.days.length||3,a=false;for(var d=0;d<n;d++)if(dref(d))a=true;return a?"Tidak ada data tempat dalam 40 km dari basecamp atau area itinerary. Unduh area lewat kolom cari atau Asisten.":"Belum ada basecamp. Tambahkan basecamp di tab Basecamp, atau susun hari pertama lewat Asisten."}
 function addP(p){var bi=0,bc=1e9;S.days.forEach(function(d,i){var c=d.length?d.reduce(function(s,x){return s+hv(PL(x),p)},0)/d.length:14;c+=d.length*7+(d.length>=3?100:0);if(c<bc){bc=c;bi=i}});
 S.days[bi].push({p:p.slice(),pin:false});optim(S.days[bi]);openDay(bi);return bi}
 var gmsg="";
-function gen(){var ref=aref(),n=S.days.length||3,added=0,short=0,u={};while(S.days.length<n)S.days.push([]);
+function gen(){var n=S.days.length||3,added=0,short=0,u={};while(S.days.length<n)S.days.push([]);
 S.days.forEach(function(d){d.forEach(function(x){u[pk(PL(x))]=1})});
 var pool=P.filter(function(p){return!isCl(p)&&!u[pk(p)]}).sort(function(a,b){return b[10]-a[10]});
-function near(p,d){var h=innAt(d);return h?kmP(h.p,[p[2],p[3]])<=15:hv([0,0,ref[0],ref[1]],p)<=40}
+function near(p,d){var r=dref(d);return!!r&&hv([0,0,r[0],r[1]],p)<=15}
 function fill(day,d){var g=day.filter(function(x){return!x.s}).map(PL),c=g.length,had=day.length;if(c>=3)return;
 if(!g.length&&had)g=day.map(PL);
 if(!g.length){var si=pool.findIndex(function(p){return near(p,d)&&!oh(p,d).c});if(si<0){short++;return}var s=pool.splice(si,1)[0];g.push(s);day.push({p:s.slice(),pin:false});c++;added++}
@@ -611,7 +612,7 @@ function asiLocal(q){var n=nrm(q),pts=[];P.concat(B).forEach(function(p){if(nrm(
 function asiResolve(){var sl=asi.sl;if(sl.center)return asiCheck();
 if(sl.gps){if(!S.pos){sl.gps=0;asiSay("Lokasi Anda belum tersedia. Aktifkan GPS di kartu lokasi, atau sebutkan nama area.");asi.q="area";var n=BRAIN.next(sl);asiSay(n.q,n.opts);R();return}sl.center=S.pos.slice();sl.cname="lokasi Anda";return asiCheck()}
 var q=sl.area,lc=asiLocal(q);if(lc){sl.center=lc;sl.cname=q.charAt(0).toUpperCase()+q.slice(1);return asiCheck()}
-asi.busy=1;R();var c=aref();fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=id&viewbox="+(c[1]-.6)+","+(c[0]+.6)+","+(c[1]+.6)+","+(c[0]-.6)+"&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){asi.busy=0;if(!a[0]){sl.area=null;asiSay("Saya tidak menemukan “"+q+"”. Coba nama lain.");asi.q="area";var n=BRAIN.next(sl);asiSay(n.q,n.opts);R();return}sl.center=[+a[0].lat,+a[0].lon];sl.cname=q.charAt(0).toUpperCase()+q.slice(1);sl.full=a[0].display_name.split(",").slice(0,2).join(",").trim();asiCheck()}).catch(function(){asi.busy=0;sl.area=null;asiSay("Saya butuh internet untuk mencari “"+q+"”. Coba lagi saat ada sinyal, atau pilih area yang sudah ada.");asi.q="area";var n=BRAIN.next(sl);asiSay(n.q,n.opts);R()})}
+asi.busy=1;R();var c=(sl.day!=null&&dref(Math.min(sl.day,13)))||aref();fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=id&viewbox="+(c[1]-.6)+","+(c[0]+.6)+","+(c[1]+.6)+","+(c[0]-.6)+"&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){asi.busy=0;if(!a[0]){sl.area=null;asiSay("Saya tidak menemukan “"+q+"”. Coba nama lain.");asi.q="area";var n=BRAIN.next(sl);asiSay(n.q,n.opts);R();return}sl.center=[+a[0].lat,+a[0].lon];sl.cname=q.charAt(0).toUpperCase()+q.slice(1);sl.full=a[0].display_name.split(",").slice(0,2).join(",").trim();asiCheck()}).catch(function(){asi.busy=0;sl.area=null;asiSay("Saya butuh internet untuk mencari “"+q+"”. Coba lagi saat ada sinyal, atau pilih area yang sudah ada.");asi.q="area";var n=BRAIN.next(sl);asiSay(n.q,n.opts);R()})}
 function asiCheck(){var sl=asi.sl,o=[0,0,sl.center[0],sl.center[1]],near=P.filter(function(p){return hv(o,p)<=8&&!isCl(p)}).length;
 if(near<3&&!sl.noDl&&navigator.onLine!==false){asiSay("Data tempat wisata di sekitar "+sl.cname+" masih sedikit ("+near+" dalam 8 km). Unduh data sekitar sana? Perlu internet dan tersimpan untuk offline.",[{l:"Unduh data sekitar "+sl.cname,k:"dl",v:1},{l:"Pakai data yang ada",k:"dl",v:0}]);R();return}
 asiBuild()}
@@ -682,6 +683,9 @@ return h+"</div></div>"}
 var HK="jp_hist";
 function farKm(){if(S.mode!="gps"||!S.pos)return 0;var m=1e9;S.days.forEach(function(d){d.forEach(function(x){m=Math.min(m,hv([0,0,S.pos[0],S.pos[1]],PL(x)))})});return m<1e9&&m>100?Math.round(m):0}
 function far(){return farKm()>0}
+function cen(day){var g=day.filter(function(x){return!x.s});if(!g.length)g=day;if(!g.length)return null;var la=0,lo=0;g.forEach(function(x){var p=PL(x);la+=p[2];lo+=p[3]});return[la/g.length,lo/g.length]}
+function dref(d){var day=S.days[d]||[],c=cen(day);if(c)return c;var l=inns(),h=innAt(d)||l[0]||null,j=d-1;while(j>=0&&!(S.days[j]||[]).length)j--;
+if(j>=0&&(!h||h.from<=j))return cen(S.days[j]);return h?h.p:null}
 function aref(){return far()?tcen():S.pos||tcen()||acen()}
 function cref(){return far()?"tempat di perjalanan ini":S.pos?(S.mode=="gps"?"posisi GPS Anda":"titik pilihan Anda"):tcen()?"tempat di perjalanan ini":"area unduhan"}
 function hget(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}}
@@ -989,7 +993,7 @@ if(a=="wall"){wall();return}if(a=="loc"){cfd=null;locSheet=true;R();return}if(a=
 if(a=="psearch"){psearch();return}
 if(a=="ppick"){var rr=ps.res[i];if(rr){setPt(rr.la,rr.lo,1);if(finInn(unesc(rr.n.split(",")[0])))return;S.cpn=unesc(rr.n.split(",")[0]);ps.res=[];pmsg="Titik diatur: "+rr.n;R()}return}
 if(a=="mz"){mapZoom(b.dataset.v);return}
-if(a=="gen"){if(!genOk()){toast="Tidak ada data tempat dalam 40 km dari titik acuan. Pilih mode Pilih Manual, atau unduh area lewat kolom cari atau Asisten.";R();return}mut(gen);toast=gmsg;R();return}
+if(a=="gen"){if(!genOk()){toast=genWhy();R();return}mut(gen);toast=gmsg;R();return}
 if(a=="dsearch"){bp={k:"add",cat:"wisata",rad:10,td:d,day:1,msg:"",q:"",lr:[],on:[],ar:[],ctr:null,cn:""};R();return}
 if(a=="bq"){dsrch();return}
 if(a=="bl"){var r1=bp.lr[i];if(r1)dadd(r1.p,r1.m!="main");return}
@@ -1027,7 +1031,7 @@ if(a=="cfy"&&cfd.t=="shr"){var nn=cfd.n;cfd=null;mut(function(){cutLen(nn)},"Iti
 if(a=="cfy"&&cfd.t=="dm"){cfd=null;mut(function(){S.days.pop();if(S.op)S.op.length=S.days.length;if(S.t0&&S.t0.length>S.days.length)S.t0.length=S.days.length},"Hari terakhir dihapus beserta tempatnya.");return}
 if(a=="cfy"&&cfd.t=="clr"){var cl2=cfd.d;cfd=null;mut(function(){S.days[cl2]=[];if(S.t0)S.t0[cl2]=undefined},"Hari "+(cl2+1)+" dikosongkan.");return}
 if(a=="cfy"&&cfd.t=="tdel"){hadd(snapNow());cfd=null;S.trips.splice(S.ti,1);S.ti=0;if(!S.trips.length)S.trips.push({n:"",days:S.days=[[]],t0:S.t0=[],start:S.start=""});else{var nt=S.trips[0];S.inn=nt.inn||null;S.days=nt.days;S.t0=nt.t0||[];S.start=nt.start||"";S.op=dflt()}goBlank();toast="Itinerary dihapus.";R();wmaybe();return}
-if(a=="cfy"&&cfd.t=="gen"){cfd=null;if(!genOk()){toast="Tidak ada data tempat dalam 40 km dari titik acuan. Itinerary tidak diubah.";R();return}mut(gen,"Saran otomatis dibuat.");return}
+if(a=="cfy"&&cfd.t=="gen"){cfd=null;if(!genOk()){toast=genWhy()+" Itinerary tidak diubah.";R();return}mut(gen,"Saran otomatis dibuat.");return}
 if(a=="cfy"){var cc=cfd;cfd=null;mut(function(){S.days[cc.d].splice(cc.i,1)},"Tempat dihapus, jadwal dihitung ulang.");H.pop();tnu=true;R();return}
 if(a=="up"&&i>0)return mut(function(){var g=S.days[d];g.splice(i-1,0,g.splice(i,1)[0])});
 if(a=="dn"&&i<S.days[d].length-1)return mut(function(){var g=S.days[d];g.splice(i+1,0,g.splice(i,1)[0])})});
