@@ -28,12 +28,41 @@ jobs:
       - name: Bangun file kota
         run: |
           cat > bangun.py <<'AKHIR'
-          import json, math, os, sys, datetime, osmium
+          import json, math, os, re, sys, datetime, osmium
           # Tambah kota di sini. pusat = [lat, lon]
-          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "wajib": ["Monas", "Ragunan", "Kota Tua", "Ancol"]}]
+          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "wajib": ["Monas", "Ragunan", "Fatahillah", "Ancol"]}]
           SIMPAN = ("name","name:id","name:en","tourism","historic","leisure","natural","amenity","shop","opening_hours","website","contact:website","wikidata","wikipedia","fee","charge","description","description:id","phone","contact:phone","wheelchair","addr:street","addr:housenumber","addr:suburb")
 
-          PANGGILAN = {"Monumen Nasional": "Monas"}
+          PANGGILAN = {"Monumen Nasional": "Monas", "Museum Sejarah Jakarta": "Museum Fatahillah"}
+          GENERIK = set("taman park kebun lapangan monumen museum kawasan pantai gunung pura masjid gereja candi situ danau hutan pasar nasional indonesia jakarta kota raya besar baru lama utama pusat barat timur utara selatan area wisata galeri gallery rumah gedung patung tugu benteng pulau bukit curug seni budaya sejarah modern kuno".split())
+
+          def kunci(nama):
+              ks = set()
+              for seg in [re.sub(r"\(.*?\)", "", nama)] + re.findall(r"\((.*?)\)", nama):
+                  for t in re.findall(r"[a-z0-9]+", seg.lower()):
+                      if len(t) >= 4 and t not in GENERIK:
+                          ks.add(t)
+                          break
+              return ks
+
+          def jml(nama):
+              return len({t for t in re.findall(r"[a-z]+", nama.lower()) if len(t) >= 3 and t not in GENERIK})
+
+          def gabung(W):
+              """Gabungkan pecahan satu tempat: kata kunci sama dan jarak <= 500 m. Yang paling lengkap dipertahankan."""
+              ada, keluar = [], []
+              for skor, e in W:
+                  k = kunci(e["tags"].get("name:id") or e["tags"]["name"])
+                  nm = e["tags"].get("name:id") or e["tags"]["name"]
+                  induk = next((x for x in ada if k and k & x[0] and min(jml(nm), jml(x[1]["tags"].get("name:id") or x[1]["tags"]["name"])) <= 1 and km(e["lat"], e["lon"], x[1]["lat"], x[1]["lon"]) <= 0.5), None)
+                  if induk:
+                      induk[2].append(e["tags"].get("name:id") or e["tags"]["name"])
+                  else:
+                      ada.append((k, e, []))
+              for k, e, anak in ada:
+                  if anak:
+                      print("::notice::gabung %s <- %s" % (e["tags"].get("name:id") or e["tags"]["name"], ", ".join(anak)))
+              return [(0, e) for k, e, anak in ada]
 
           def km(a, b, c, d):
               x = math.radians(d - b) * math.cos(math.radians((a + c) / 2))
@@ -56,6 +85,8 @@ jobs:
                       ya = not ya
               return ya
 
+          HILANG = {}
+
           def baca(path, k):
               la0, lo0 = k["pusat"]
               data, induk = [], []
@@ -73,7 +104,8 @@ jobs:
                   if "name" not in o.tags:
                       continue
                   t = {x.k: x.v for x in o.tags}
-                  w, s = wisata(t), singgah(t)
+                  w = wisata(t)
+                  s = singgah(t) and not w
                   if not (w or s):
                       continue
                   rings = []
@@ -106,8 +138,9 @@ jobs:
                   if w:
                       for jenis, x, rings in induk:
                           # kebun binatang: semua isinya digabung; taman hiburan: hanya wahana
-                          if x is not e and (jenis == "zoo" or t.get("tourism") == "attraction") and any(di_dalam(e["lat"], e["lon"], r) for r in rings):
+                          if x is not e and (jenis == "zoo" or t.get("tourism") == "attraction" or t.get("leisure") in ("park", "garden")) and any(di_dalam(e["lat"], e["lon"], r) for r in rings):
                               w = False
+                              HILANG[x["tags"].get("name:id") or x["tags"]["name"]] = HILANG.get(x["tags"].get("name:id") or x["tags"]["name"], 0) + 1
                               break
                   if w or s:
                       yield e, w, s, d
@@ -125,7 +158,9 @@ jobs:
                   a, b = int(e["lat"] * 100), int(e["lon"] * 100)
                   return any(km(e["lat"], e["lon"], x["lat"], x["lon"]) <= 1
                              for i in (-1, 0, 1) for j in (-1, 0, 1) for x in grid.get((a + i, b + j), []))
-              W = [e for _, e in sorted(W, key=lambda x: x[0])][:2000]
+              W = [e for _, e in gabung(sorted(W, key=lambda x: x[0]))][:2000]
+              for nama, n in HILANG.items():
+                  print("::notice::di dalam %s: %d tempat disembunyikan" % (nama, n))
               S = [e for _, e in sorted(S, key=lambda x: x[0]) if dekat(e)][:4000]
               if len(W) < 20:
                   sys.exit("Hasil terlalu sedikit (%d), file lama dipertahankan." % len(W))
