@@ -856,11 +856,11 @@ var c=new AbortController(),to=setTimeout(function(){c.abort()},60000);
 fetch("data/"+encodeURIComponent(k.id)+".json",{cache:"no-store",signal:c.signal}).then(function(x){if(!x.ok)throw new Error("file "+x.status);return x.json()}).then(function(j){clearTimeout(to);
 var r={la:k.pusat[0],lo:k.pusat[1],n:k.nama},id=key||afind(r)||"a"+Date.now().toString(36),old=D[id]&&D[id].t?D[id]:null;
 var pl=parseOSM(j.wisata,k.nama,capW()),bk=parseBK(j.singgah,k.nama,capB());if(pl.length<3)throw new Error("data terlalu sedikit");
-D[id]={n:old?old.n:k.nama,c:old?old.c:k.pusat,la:old?old.la:r.la,lo:old?old.lo:r.lo,sp:20,mode:"kendaraan",t:Date.now(),sv:3,pl:old?mergeU(old.pl,pl,capW()):pl,bk:old?mergeU(old.bk||[],bk,capB()):bk,
+D[id]={n:old?old.n:k.nama,c:old?old.c:k.pusat,la:old?old.la:r.la,lo:old?old.lo:r.lo,sp:20,mode:"kendaraan",t:Date.now(),sv:3,pl:pl,bk:bk,
 info:{"Sumber data":"OpenStreetMap via Geofabrik, per "+esc(j.tanggal),"Catatan":"Mata uang, nomor darurat, dan transport belum tersedia untuk area ini."},tips:["Jam buka dari OpenStreetMap bisa tidak lengkap. Cek ulang tempat penting saat ada sinyal."]};
 sa(id);cat();syncItems();busy=false;asr=null;toast=k.nama+" tersimpan: "+pl.length+" wisata, "+bk.length+" singgah.";if(asHook){var h=asHook;asHook=null;h.ok()}R()
 }).catch(function(e){clearTimeout(to);busy=false;var m=e.message||"jaringan";toast=amsg="Gagal mengunduh data "+k.nama+" ("+m+").";if(asHook){var h=asHook;asHook=null;h.fail(m)}R()})}
-function unduh(r,key,force){if(busy)return;busy=true;kotaIdx().then(function(){busy=false;var k=kotaDi(r);if(k)kotaUnduh(k,key);else startJob(r,key,{force:force})})}
+function unduh(r,key,force){if(busy){if(asHook){var h=asHook;asHook=null;h.fail("unduhan lain sedang berjalan")}return}busy=true;kotaIdx().then(function(){busy=false;var k=kotaDi(r);if(k)kotaUnduh(k,key);else startJob(r,key,{force:force})})}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kota]");if(!b||busy)return;var k=KOTA.filter(function(x){return x.id==b.getAttribute("data-kota")})[0];if(k)kotaUnduh(k)});
 window.addEventListener("load",kotaIdx);
 /* v44: kerangka navigasi 4 tab, header baru, popup Memuat data, tab Sekitar/Peta/Basecamp. */

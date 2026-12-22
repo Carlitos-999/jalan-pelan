@@ -1,3 +1,5 @@
+v48k.1 (21 Des 2026): data kota membaca relasi OSM, isi kebun binatang/wahana digabung, alias Monas; unduh ulang data kota MENGGANTI data lama. Perlu workflow data-kota.yml terbaru.
+
 v48k (21 Des 2026): data Jakarta siap unduh (data/jakarta.json, dibuat oleh .github/workflows/data-kota.yml); private.coffee jadi server Overpass utama.
 
 v48a (21 Des 2026): unduhan bertahap (wisata sampai 30 km, singgah 10 km), progres + Batal + Coba lagi, jeda 30 detik saat server membatasi, batas waktu permintaan, peringatan bila penyimpanan gagal. Format data tidak berubah.
