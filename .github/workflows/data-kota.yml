@@ -24,14 +24,16 @@ jobs:
       - name: Unduh data Jawa
         run: curl -fL --retry 3 -o jawa.osm.pbf https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
       - name: Saring
-        run: osmium tags-filter jawa.osm.pbf nw/tourism nw/historic nw/leisure nw/natural nw/amenity nw/shop -o saring.osm.pbf
+        run: osmium tags-filter jawa.osm.pbf nwr/tourism nwr/historic nwr/leisure nwr/natural nwr/amenity nwr/shop -o saring.osm.pbf
       - name: Bangun file kota
         run: |
           cat > bangun.py <<'AKHIR'
           import json, math, os, sys, datetime, osmium
           # Tambah kota di sini. pusat = [lat, lon]
-          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30}]
+          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "wajib": ["Monas", "Ragunan", "Kota Tua", "Ancol"]}]
           SIMPAN = ("name","name:id","name:en","tourism","historic","leisure","natural","amenity","shop","opening_hours","website","contact:website","wikidata","wikipedia","fee","charge","description","description:id","phone","contact:phone","wheelchair","addr:street","addr:housenumber","addr:suburb")
+
+          PANGGILAN = {"Monumen Nasional": "Monas"}
 
           def km(a, b, c, d):
               x = math.radians(d - b) * math.cos(math.radians((a + c) / 2))
@@ -47,27 +49,67 @@ jobs:
               return (t.get("amenity") in ("cafe","spa") or t.get("shop") in ("mall","massage")
                   or t.get("leisure") in ("park","garden","spa","sauna") or t.get("tourism") == "museum")
 
+          def di_dalam(la, lo, ring):
+              ya = False
+              for (a, b), (c, d) in zip(ring, ring[1:]):
+                  if (a > la) != (c > la) and lo < (d - b) * (la - a) / (c - a) + b:
+                      ya = not ya
+              return ya
+
           def baca(path, k):
               la0, lo0 = k["pusat"]
-              for o in osmium.FileProcessor(path).with_locations():
-                  if not (o.is_node() or o.is_way()) or "name" not in o.tags:
+              data, induk = [], []
+              for o in osmium.FileProcessor(path).with_areas():
+                  if o.is_area():
+                      if o.from_way():
+                          continue
+                      jenis, oid = "relation", o.orig_id()
+                  elif o.is_node():
+                      jenis, oid = "node", o.id
+                  elif o.is_way():
+                      jenis, oid = "way", o.id
+                  else:
+                      continue
+                  if "name" not in o.tags:
                       continue
                   t = {x.k: x.v for x in o.tags}
                   w, s = wisata(t), singgah(t)
                   if not (w or s):
                       continue
-                  if o.is_node():
+                  rings = []
+                  if jenis == "node":
                       if not o.location.valid(): continue
-                      la, lo = o.location.lat, o.location.lon
-                  else:
+                      p = [(o.location.lat, o.location.lon)]
+                  elif jenis == "way":
                       p = [(n.lat, n.lon) for n in o.nodes if n.location.valid()]
-                      if not p: continue
-                      a, b = zip(*p)
-                      la, lo = (min(a) + max(a)) / 2, (min(b) + max(b)) / 2
+                      if len(p) > 3 and p[0] == p[-1]: rings = [p]
+                  else:
+                      rings = [[(n.lat, n.lon) for n in r] for r in o.outer_rings()]
+                      p = [x for r in rings for x in r]
+                  if not p: continue
+                  a, b = zip(*p)
+                  la, lo = (min(a) + max(a)) / 2, (min(b) + max(b)) / 2
                   d = km(la0, lo0, la, lo)
-                  if d <= k["radius_km"]:
-                      e = {"type": "node" if o.is_node() else "way", "id": o.id, "lat": round(la, 6), "lon": round(lo, 6),
-                           "tags": {x: t[x][:300] for x in SIMPAN if x in t}}
+                  if d > k["radius_km"]: continue
+                  tags = {x: t[x][:300] for x in SIMPAN if x in t}
+                  nama = t.get("name:id") or t["name"]
+                  alias = PANGGILAN.get(nama) or t.get("short_name", "").split(";")[0]
+                  if alias and len(alias) <= 15 and alias.lower() not in nama.lower():
+                      tags["name:id"] = "%s (%s)" % (nama, alias)
+                  e = {"type": jenis, "id": oid, "lat": round(la, 6), "lon": round(lo, 6), "tags": tags}
+                  if t.get("tourism") in ("zoo", "theme_park"):
+                      induk.append((t["tourism"], e, rings))
+                  data.append((e, w, s, d, t))
+              for e, w, s, d, t in data:
+                  if t.get("attraction") == "animal" or "animal" in t or "species" in t:
+                      continue
+                  if w:
+                      for jenis, x, rings in induk:
+                          # kebun binatang: semua isinya digabung; taman hiburan: hanya wahana
+                          if x is not e and (jenis == "zoo" or t.get("tourism") == "attraction") and any(di_dalam(e["lat"], e["lon"], r) for r in rings):
+                              w = False
+                              break
+                  if w or s:
                       yield e, w, s, d
 
           def bangun(path, k, keluar="data"):
@@ -87,6 +129,10 @@ jobs:
               S = [e for _, e in sorted(S, key=lambda x: x[0]) if dekat(e)][:4000]
               if len(W) < 20:
                   sys.exit("Hasil terlalu sedikit (%d), file lama dipertahankan." % len(W))
+              semua = " | ".join(e["tags"].get("name:id") or e["tags"]["name"] for e in W).lower()
+              for wajib in k.get("wajib", []):
+                  if wajib.lower() not in semua:
+                      print("::warning::%s: '%s' tidak ditemukan" % (k["nama"], wajib))
               os.makedirs(keluar, exist_ok=True)
               hari = datetime.date.today().isoformat()
               f = os.path.join(keluar, k["id"] + ".json")
