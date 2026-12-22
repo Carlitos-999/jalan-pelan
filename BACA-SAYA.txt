@@ -1,3 +1,5 @@
+v48k.3 (22 Des 2026): Saran otomatis menghindari area yang sudah dipakai hari lain (1,5 km, dilonggarkan bertahap); Tambah tempat memberi label 'Dekat Hari N' dan mengurutkannya ke bawah; Asisten memberi peringatan.
+
 v48k.2 (22 Des 2026): Saran otomatis dan Asisten memakai acuan per hari (area terakhir di itinerary atau basecamp), bukan titik kustom/GPS. Pesan jelas bila belum ada basecamp.
 
 v48k.1 (21 Des 2026): data kota membaca relasi OSM, isi kebun binatang/wahana digabung, alias Monas; unduh ulang data kota MENGGANTI data lama. Perlu workflow data-kota.yml terbaru.
