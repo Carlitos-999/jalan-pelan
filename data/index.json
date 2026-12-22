@@ -1,1 +1,1 @@
-[{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "tanggal": "2026-12-21", "n_wisata": 1441, "n_singgah": 2420, "byte": 541737}]
+[{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "wajib": ["Monas", "Ragunan", "Kota Tua", "Ancol"], "tanggal": "2026-12-22", "n_wisata": 1420, "n_singgah": 2440, "byte": 540991}]
