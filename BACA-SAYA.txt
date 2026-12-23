@@ -1,3 +1,5 @@
+v51a (23 Des 2026): tabel Biaya dan rute dihapus; tautan "Rute ke sini" ada di kartu tempat dan kotak hotel.
+
 v51 (23 Des 2026): di antara titik ada jarak, pilihan transportasi (jalan kaki, motor/mobil, umum), dan Cek Singgah dari data di HP (tambahan perjalanan maks. 20 menit, ruas di bawah 1,2 km tidak ditampilkan). File baru js/ruas.js.
 
 v50a (23 Des 2026): perpindahan lebih dari 300 km (mis. London ke Hoi An) tidak lagi dihitung sebagai perjalanan darat; muncul peringatan. Memperbaiki galat Asisten pada hari yang punya basecamp. Data kota dan workflow tidak berubah.
