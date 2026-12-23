@@ -28,14 +28,18 @@ jobs:
         run: |
           mkdir sumber
           while IFS='|' read -r nama url; do
-            curl -fL --retry 3 -o raw.osm.pbf "$url"
-            osmium tags-filter raw.osm.pbf nwr/tourism nwr/historic nwr/leisure nwr/natural nwr/amenity nwr/shop -o "sumber/$nama.osm.pbf"
-            rm raw.osm.pbf
+            if curl -fL --connect-timeout 30 --retry 5 --retry-delay 30 --retry-connrefused --retry-all-errors -o raw.osm.pbf "$url"; then
+              osmium tags-filter raw.osm.pbf nwr/tourism nwr/historic nwr/leisure nwr/natural nwr/amenity nwr/shop -o "sumber/$nama.osm.pbf"
+            else
+              echo "::warning::Gagal mengunduh sumber $nama. Kota dari sumber ini memakai data lama."
+            fi
+            rm -f raw.osm.pbf
           done <<'DAFTAR'
           jawa|https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
           vietnam|https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
           london|https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf
           DAFTAR
+          ls sumber | grep -q . || { echo "::error::Tidak ada sumber yang berhasil diunduh."; exit 1; }
       - name: Bangun file kota
         run: |
           cat > bangun.py <<'AKHIR'
