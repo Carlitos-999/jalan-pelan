@@ -993,7 +993,7 @@ return L.sort(function(u,v){return u.km-v.km}).slice(0,5)}
 function ruasH(di,ix,r){var a=r.pv,b=r.p,back=r.k=="h",km=lkm(a,b),cur=lcat(r.tr.mode),key=di+":"+(back?"h":ix),op=SGO&&SGO.key==key,f=function(k){return km.toFixed(k).replace(".",",")};
 var opt=["j","m","u"].filter(function(k){return k!="j"||km<=5||cur=="j"}).map(function(k){var x=LM[k],m=k==cur?r.tr.m:Math.round(km/x.sp*60+x.o);return'<option value="'+k+'"'+(k==cur?" selected":"")+">"+x.n+" ("+m+" mnt)</option>"}).join("");
 var at=' data-d="'+di+'" data-i="'+(back?-1:ix)+'"';
-var h='<div class="ruas"><div class="ruas1"><span class="rkm">↓ '+f(2)+' km</span><span class="mut">±'+r.tr.m+' mnt</span><select data-lm="1"'+at+' aria-label="Transportasi">'+opt+"</select>"+(km>=SGMIN?'<button class="rsg" data-sg="'+key+'" data-m="'+cur+'" aria-expanded="'+!!op+'">Cek Singgah</button>':"")+"</div>";
+var h='<div class="ruas"><div class="ruas1"><span class="rkm">↓ '+f(2)+' km</span><span class="mut">±'+r.tr.m+' mnt</span><select data-lm="1"'+at+' aria-label="Transportasi">'+opt+"</select>"+(km>=SGMIN?'<button class="rsg" data-sg="'+key+'" data-m="'+cur+'" aria-expanded="'+!!op+'">Singgah</button>':"")+"</div>";
 if(op){var L=sgList(di,a,b);h+='<div class="sgp">';
 if(!B.length)h+='<p class="mut">Data singgah belum diunduh. Unduh lewat tab Sekitar.</p>';else if(!L.length)h+='<p class="mut">Tidak ada tempat singgah dengan tambahan perjalanan sampai '+SGMAX+" menit.</p>";
 L.forEach(function(x){h+='<div class="pl"><div class="sp"><b>'+x.p[0]+'</b><div class="mut">'+esc(x.p[4])+", tambah ±"+x.m+" mnt perjalanan, singgah "+x.p[5]+' mnt</div></div><button class="pri" data-sgadd="'+esc(pk(x.p))+'"'+at+">+ Sisipkan</button></div>"});h+="</div>"}

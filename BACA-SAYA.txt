@@ -1,3 +1,5 @@
+v51c (23 Des 2026): tombol "Cek Singgah" diganti menjadi "Singgah".
+
 v51b (23 Des 2026): Info tempat dan Rute jadi ikon di baris label kartu; jam buka dan biaya tampil hanya bila datanya ada.
 
 v51a (23 Des 2026): tabel Biaya dan rute dihapus; tautan "Rute ke sini" ada di kartu tempat dan kotak hotel.
