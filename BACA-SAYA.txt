@@ -1,3 +1,5 @@
+v50a (23 Des 2026): perpindahan lebih dari 300 km (mis. London ke Hoi An) tidak lagi dihitung sebagai perjalanan darat; muncul peringatan. Memperbaiki galat Asisten pada hari yang punya basecamp. Data kota dan workflow tidak berubah.
+
 v50 (23 Des 2026): Sekitar bisa dihitung dari basecamp atau posisi saya; data kota dipakai sampai radius kota dikurangi 5 km; data kota luar Indonesia tidak lagi menggabung nama mirip (perlu workflow data-kota.yml terbaru, lalu unduh ulang kota); pembaruan aplikasi mengambil file baru dari server; pesan gagal unduh lebih jelas.
 
 v49 (23 Des 2026): kota baru (London, Hanoi, Ho Chi Minh City, Da Nang+Hoi An), info negara per kota, pencarian tidak peka tanda diakritik, workflow multi-sumber. Perlu workflow data-kota.yml terbaru.
