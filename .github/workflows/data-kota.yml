@@ -214,7 +214,9 @@ jobs:
                   a, b = int(e["lat"] * 100), int(e["lon"] * 100)
                   return any(km(e["lat"], e["lon"], x["lat"], x["lon"]) <= 1
                              for i in (-1, 0, 1) for j in (-1, 0, 1) for x in grid.get((a + i, b + j), []))
-              W = [e for _, e in gabung(sorted(W, key=lambda x: x[0]))][:2000]
+              W = sorted(W, key=lambda x: x[0])
+              # gabung nama mirip hanya untuk Indonesia: daftar kata umumnya berbahasa Indonesia
+              W = [e for _, e in (gabung(W) if k["negara"] == "Indonesia" else W)][:2000]
               for nama, n in HILANG.items():
                   print("::notice::di dalam %s: %d tempat disembunyikan" % (nama, n))
               S = [e for _, e in sorted(S, key=lambda x: x[0]) if dekat(e)][:4000]
