@@ -12,7 +12,7 @@ concurrency:
 jobs:
   bangun:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -24,16 +24,41 @@ jobs:
           sudo apt-get install -y osmium-tool
           python -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --only-binary=:all: osmium==4.0.2
-      - name: Unduh data Jawa
-        run: curl -fL --retry 3 -o jawa.osm.pbf https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
-      - name: Saring
-        run: osmium tags-filter jawa.osm.pbf nwr/tourism nwr/historic nwr/leisure nwr/natural nwr/amenity nwr/shop -o saring.osm.pbf
+      - name: Unduh dan saring sumber
+        run: |
+          mkdir sumber
+          while IFS='|' read -r nama url; do
+            curl -fL --retry 3 -o raw.osm.pbf "$url"
+            osmium tags-filter raw.osm.pbf nwr/tourism nwr/historic nwr/leisure nwr/natural nwr/amenity nwr/shop -o "sumber/$nama.osm.pbf"
+            rm raw.osm.pbf
+          done <<'DAFTAR'
+          jawa|https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf
+          vietnam|https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+          london|https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf
+          DAFTAR
       - name: Bangun file kota
         run: |
           cat > bangun.py <<'AKHIR'
-          import json, math, os, re, sys, datetime, osmium
+          import json, math, os, re, sys, datetime, unicodedata, osmium
           # Tambah kota di sini. pusat = [lat, lon]
-          KOTA = [{"id": "jakarta", "nama": "Jakarta", "pusat": [-6.1754, 106.8272], "radius_km": 30, "pertahankan": ["Pasar Baru", "Pasar Senen", "Taman Suropati", "Taman Menteng"], "wajib": ["Monas", "Ragunan", "Fatahillah", "Ancol"]}]
+          KOTA = [
+              {"id": "jakarta", "nama": "Jakarta", "negara": "Indonesia", "sumber": "jawa", "bahasa": ["name:id", "name:en", "name"],
+               "pusat": [-6.1754, 106.8272], "radius_km": 30, "pertahankan": ["Pasar Baru", "Pasar Senen", "Taman Suropati", "Taman Menteng"],
+               "wajib": ["Monas", "Ragunan", "Fatahillah", "Ancol"]},
+              {"id": "london", "nama": "London", "negara": "Inggris", "sumber": "london", "bahasa": ["name:en", "name"], "ketat_memorial": True,
+               "pusat": [51.5074, -0.1278], "radius_km": 30, "wajib": ["Tower of London", "British Museum", "Buckingham Palace", "Big Ben/Elizabeth Tower"],
+               "info": {"Mata uang": "Pound sterling (GBP)", "Darurat": "999 atau 112 (polisi, ambulans, pemadam)", "Transport": "Tube, bus, dan kereta; kartu bank contactless diterima", "Listrik": "Tipe G, 230V", "Zona waktu": "GMT (UTC+0), BST di musim panas"}},
+              {"id": "hanoi", "nama": "Hanoi", "negara": "Vietnam", "sumber": "vietnam", "bahasa": ["name:en", "name"],
+               "pusat": [21.0285, 105.8542], "radius_km": 30, "wajib": ["Hoan Kiem", "Temple of Literature/Van Mieu", "Ho Chi Minh Mausoleum/Lang Chu tich/Lang Bac"],
+               "info": {"Mata uang": "Dong Vietnam (VND)", "Darurat": "113 (polisi), 114 (pemadam), 115 (ambulans)", "Transport": "Grab/taksi, bus kota, ojek", "Listrik": "Tipe A/C, 220V", "Zona waktu": "UTC+7 (sama dengan WIB)"}},
+              {"id": "hochiminh", "nama": "Ho Chi Minh City", "negara": "Vietnam", "sumber": "vietnam", "bahasa": ["name:en", "name"],
+               "pusat": [10.7769, 106.7009], "radius_km": 30, "wajib": ["Ben Thanh", "War Remnants", "Notre"],
+               "info": {"Mata uang": "Dong Vietnam (VND)", "Darurat": "113 (polisi), 114 (pemadam), 115 (ambulans)", "Transport": "Grab/taksi, bus kota, ojek", "Listrik": "Tipe A/C, 220V", "Zona waktu": "UTC+7 (sama dengan WIB)"}},
+              {"id": "danang", "nama": "Da Nang dan Hoi An", "negara": "Vietnam", "sumber": "vietnam", "bahasa": ["name:en", "name"],
+               "pusat": [16.0544, 108.2022], "radius_km": 35, "wajib": ["Dragon Bridge/Cau Rong", "My Khe", "Marble Mountains/Ngu Hanh Son", "Hoi An"],
+               "info": {"Mata uang": "Dong Vietnam (VND)", "Darurat": "113 (polisi), 114 (pemadam), 115 (ambulans)", "Transport": "Grab/taksi, ojek, sewa motor", "Listrik": "Tipe A/C, 220V", "Zona waktu": "UTC+7 (sama dengan WIB)"}},
+          ]
+          INTERNAL = ("wajib", "pertahankan", "bahasa", "sumber", "ketat_memorial")
           SIMPAN = ("name","name:id","name:en","tourism","historic","leisure","natural","amenity","shop","opening_hours","website","contact:website","wikidata","wikipedia","fee","charge","description","description:id","phone","contact:phone","wheelchair","addr:street","addr:housenumber","addr:suburb")
 
           PANGGILAN = {"Monumen Nasional": "Monas", "Museum Sejarah Jakarta": "Museum Fatahillah"}
@@ -92,17 +117,20 @@ jobs:
           DIBUANG, DIPERTAHANKAN = [], []
           KATA_WISATA = re.compile(r"kebun raya|botani|botanic|taman nasional|national park|taman wisata|wisata alam|safari|tahura|taman hutan raya|pasar seni|pasar terapung|floating market|pasar malam|night market|bazaar|bazar", re.I)
 
+          KETAT = [False]
+
           def lemah(t):
               """Taman dan pasar biasa: hanya jadi wisata bila 'dikenal'."""
-              return (t.get("leisure") in ("park", "garden") or t.get("amenity") == "marketplace") and not t.get("natural")
+              return (t.get("leisure") in ("park", "garden") or t.get("amenity") == "marketplace" or (KETAT[0] and t.get("historic") == "memorial")) and not t.get("natural")
 
           def dikenal(t, k):
               nama = t.get("name:id") or t["name"]
-              return bool("wikidata" in t or "wikipedia" in t or "tourism" in t or "historic" in t
+              return bool("wikidata" in t or "wikipedia" in t or "tourism" in t or ("historic" in t and not (KETAT[0] and t.get("historic") == "memorial"))
                   or KATA_WISATA.search(nama) or KATA_WISATA.search(t["name"])
                   or nama.lower() in [x.lower() for x in k.get("pertahankan", [])])
 
           def baca(path, k):
+              KETAT[0] = bool(k.get("ketat_memorial"))
               la0, lo0 = k["pusat"]
               data, induk = [], []
               for o in osmium.FileProcessor(path).with_areas():
@@ -119,6 +147,8 @@ jobs:
                   if "name" not in o.tags:
                       continue
                   t = {x.k: x.v for x in o.tags}
+                  t["name"] = next((t[b] for b in k.get("bahasa", ["name:id", "name"]) if t.get(b)), t["name"])
+                  t.pop("name:id", None); t.pop("name:en", None)
                   w = wisata(t)
                   s = singgah(t) and not w
                   if not (w or s):
@@ -185,29 +215,46 @@ jobs:
                   print("::notice::di dalam %s: %d tempat disembunyikan" % (nama, n))
               S = [e for _, e in sorted(S, key=lambda x: x[0]) if dekat(e)][:4000]
               if len(W) < 20:
-                  sys.exit("Hasil terlalu sedikit (%d), file lama dipertahankan." % len(W))
+                  print("::warning::%s: hasil terlalu sedikit (%d), file lama dipertahankan." % (k["nama"], len(W)))
+                  return None
               print("::notice::taman/pasar: %d dipertahankan, %d dibuang" % (len(DIPERTAHANKAN), len(DIBUANG)))
               print("::notice::dipertahankan: " + "; ".join(sorted(set(DIPERTAHANKAN))[:30]))
               print("::notice::dibuang: " + "; ".join(sorted(set(DIBUANG))[:30]))
-              semua = " | ".join(e["tags"].get("name:id") or e["tags"]["name"] for e in W).lower()
+              lipat = lambda x: unicodedata.normalize("NFD", x.lower().replace("đ", "d")).encode("ascii", "ignore").decode()
+              semua = lipat(" | ".join(e["tags"].get("name:id") or e["tags"]["name"] for e in W))
               for wajib in k.get("wajib", []):
-                  if wajib.lower() not in semua:
+                  if not any(lipat(a) in semua for a in wajib.split("/")):
                       print("::warning::%s: '%s' tidak ditemukan" % (k["nama"], wajib))
               os.makedirs(keluar, exist_ok=True)
               hari = datetime.date.today().isoformat()
               f = os.path.join(keluar, k["id"] + ".json")
               with open(f, "w", encoding="utf-8") as h:
-                  json.dump(dict(k, tanggal=hari, wisata=W, singgah=S), h, ensure_ascii=False, separators=(",", ":"))
-              info = dict(k, tanggal=hari, n_wisata=len(W), n_singgah=len(S), byte=os.path.getsize(f))
+                  json.dump(dict({a: b for a, b in k.items() if a not in INTERNAL}, tanggal=hari, wisata=W, singgah=S), h, ensure_ascii=False, separators=(",", ":"))
+              info = dict({a: b for a, b in k.items() if a not in INTERNAL}, tanggal=hari, n_wisata=len(W), n_singgah=len(S), byte=os.path.getsize(f))
               print(info)
               return info
 
           if __name__ == "__main__":
-              hasil = [bangun(sys.argv[1], k) for k in KOTA]
+              lama = {}
+              try:
+                  lama = {x["id"]: x for x in json.load(open("data/index.json", encoding="utf-8"))}
+              except Exception:
+                  pass
+              hasil = []
+              for k in KOTA:
+                  HILANG.clear(); DIBUANG.clear(); DIPERTAHANKAN.clear()
+                  f = next((os.path.join(sys.argv[1], k["sumber"] + e) for e in (".osm.pbf", ".osm") if os.path.exists(os.path.join(sys.argv[1], k["sumber"] + e))), "")
+                  print("::group::%s" % k["nama"])
+                  r = bangun(f, k) if os.path.exists(f) else None
+                  print("::endgroup::")
+                  if r is None and k["id"] in lama:
+                      r = lama[k["id"]]
+                  if r: hasil.append(r)
+              os.makedirs("data", exist_ok=True)
               with open("data/index.json", "w", encoding="utf-8") as h:
                   json.dump(hasil, h, ensure_ascii=False)
           AKHIR
-          "$RUNNER_TEMP/venv/bin/python" bangun.py saring.osm.pbf
+          "$RUNNER_TEMP/venv/bin/python" bangun.py sumber
       - name: Simpan dan terbitkan
         env:
           GH_TOKEN: ${{ github.token }}
