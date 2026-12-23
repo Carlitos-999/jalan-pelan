@@ -1,3 +1,5 @@
+v49 (23 Des 2026): kota baru (London, Hanoi, Ho Chi Minh City, Da Nang+Hoi An), info negara per kota, pencarian tidak peka tanda diakritik, workflow multi-sumber. Perlu workflow data-kota.yml terbaru.
+
 v48k.3 (22 Des 2026): Saran otomatis menghindari area yang sudah dipakai hari lain (1,5 km, dilonggarkan bertahap); Tambah tempat memberi label 'Dekat Hari N' dan mengurutkannya ke bawah; Asisten memberi peringatan.
 
 v48k.2 (22 Des 2026): Saran otomatis dan Asisten memakai acuan per hari (area terakhir di itinerary atau basecamp), bukan titik kustom/GPS. Pesan jelas bila belum ada basecamp.
