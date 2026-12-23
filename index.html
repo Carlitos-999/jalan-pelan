@@ -851,13 +851,13 @@ function retryJob(){var j=DL.job;if(!j||!j.err)return;j.err="";busy=true;runStep
 function getbk(k,r){if(busy)return;startJob(r,k,{only:["b10"]})}
 function dlUI(){if(!document.body)return;var e=document.getElementById("dlbar"),j=DL.job,h="";
 if(DL.saveErr||DL.dbErr)h+='<div class="dlr"><span class="sp"><b>Penyimpanan gagal.</b> Perubahan terakhir bisa hilang.</span><button id="dlx">Ekspor cadangan</button></div>';
-if(j)h+='<div class="dlr" role="status"><span class="sp"><b>'+(j.err?"Unduhan berhenti":"Mengunduh "+(j.i+1)+" dari "+j.steps.length)+"</b><br>"+LN[j.steps[j.i]||j.steps[0]]+(j.err?": "+j.err+". Yang sudah berhasil tetap tersimpan.":j.note?" ("+j.note+")":"")+"</span>"+(j.err?'<button id="dlr">Coba lagi</button><button id="dlc">Tutup</button>':'<button id="dlc">Batal</button>')+"</div>";
+if(j)h+='<div class="dlr" role="status"><span class="sp"><b>'+(j.err?"Unduhan berhenti":"Mengunduh "+(j.i+1)+" dari "+j.steps.length)+"</b><br>"+LN[j.steps[j.i]||j.steps[0]]+(j.err?": "+j.err+". Yang sudah berhasil tetap tersimpan."+(j.err=="tidak ada sinyal"?" Coba lagi saat ada sinyal.":" Coba lagi beberapa menit lagi."):j.note?" ("+j.note+")":"")+"</span>"+(j.err?'<button id="dlr">Coba lagi</button><button id="dlc">Tutup</button>':'<button id="dlc">Batal</button>')+"</div>";
 if(!e){if(!h)return;e=document.createElement("div");e.id="dlbar";document.body.appendChild(e)}e.innerHTML=h;document.body.classList.toggle("dling",!!h);
 [["dlc",cancelJob],["dlr",retryJob],["dlx",function(){expo()}]].forEach(function(p){var b=document.getElementById(p[0]);if(b)b.onclick=p[1]})}
 /* Data kota siap unduh (data/*.json, dibuat GitHub Actions). Di luar kota itu tetap lewat Overpass. */
 var KOTA=[],kotaOk=false;
 function kotaIdx(){if(kotaOk)return Promise.resolve();return fetch("data/index.json",{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(a){KOTA=a;kotaOk=true;R()}).catch(function(){})}
-function kotaDi(r){return KOTA.filter(function(k){return hv([0,0,k.pusat[0],k.pusat[1]],[0,0,r.la,r.lo])<=15})[0]}
+function kotaDi(r){var best=null,bd=1e9;KOTA.forEach(function(k){var d=hv([0,0,k.pusat[0],k.pusat[1]],[0,0,r.la,r.lo]);if(d<=Math.max(15,(k.radius_km||20)-5)&&d<bd){bd=d;best=k}});return best}
 function kotaBtn(){return KOTA.map(function(k){return'<div class="loc"><div class="sp"><b>'+esc(k.nama)+'</b><div class="mut">Siap unduh: '+k.n_wisata+' wisata, '+k.n_singgah+' singgah, '+(k.byte/1048576).toFixed(1)+' MB, data '+esc(k.tanggal)+'</div></div><button class="pri" data-kota="'+esc(k.id)+'"'+(busy?" disabled":"")+'>Unduh</button></div>'}).join("")}
 function kInfo(k,j){var o={"Sumber data":"OpenStreetMap via Geofabrik, per "+esc(j.tanggal)},i=k.info;if(i)for(var a in i)o[a]=i[a];else o["Catatan"]="Mata uang, nomor darurat, dan transport belum tersedia untuk area ini.";return o}
 function kotaUnduh(k,key){busy=true;amsg="";toast="Mengunduh data "+k.nama+"…";R();
@@ -868,7 +868,7 @@ var pl=parseOSM(j.wisata,k.nama,capW()),bk=parseBK(j.singgah,k.nama,capB());if(p
 D[id]={n:old?old.n:k.nama,c:old?old.c:k.pusat,la:old?old.la:r.la,lo:old?old.lo:r.lo,sp:20,mode:"kendaraan",t:Date.now(),sv:3,pl:pl,bk:bk,
 info:kInfo(k,j),tips:["Jam buka dari OpenStreetMap bisa tidak lengkap. Cek ulang tempat penting saat ada sinyal."]};
 sa(id);cat();syncItems();busy=false;asr=null;toast=k.nama+" tersimpan: "+pl.length+" wisata, "+bk.length+" singgah.";if(asHook){var h=asHook;asHook=null;h.ok()}R()
-}).catch(function(e){clearTimeout(to);busy=false;var m=e.message||"jaringan";toast=amsg="Gagal mengunduh data "+k.nama+" ("+m+").";if(asHook){var h=asHook;asHook=null;h.fail(m)}R()})}
+}).catch(function(e){clearTimeout(to);busy=false;var m=e.message||"jaringan";toast=amsg="Gagal mengunduh data "+k.nama+" ("+m+"). Coba lagi beberapa menit lagi.";if(asHook){var h=asHook;asHook=null;h.fail(m)}R()})}
 function unduh(r,key,force){if(busy){if(asHook){var h=asHook;asHook=null;h.fail("unduhan lain sedang berjalan")}return}busy=true;kotaIdx().then(function(){busy=false;var k=kotaDi(r);if(k)kotaUnduh(k,key);else startJob(r,key,{force:force})})}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kota]");if(!b||busy)return;var k=KOTA.filter(function(x){return x.id==b.getAttribute("data-kota")})[0];if(k)kotaUnduh(k)});
 window.addEventListener("load",kotaIdx);
@@ -913,7 +913,11 @@ function nearFrom(rc,rad,skip){var a=[0,0,rc[0],rc[1]],uu=used(),ex={},sk=skip?p
 P.forEach(function(b,i){if(uu[pk(b)]||isCl(b)||pk(b)==sk)return;var km=hv(a,b);if(km<=rad)L.push({p:b,i:i,km:km,sg:0})});
 B.forEach(function(b,i){if(ex[pk(b)]||isCl(b)||pk(b)==sk)return;var km=hv(a,b);if(km<=rad)L.push({p:b,i:i,km:km,sg:1})});
 L.sort(function(x,y){return x.km-y.km});return L}
-function nearList(){var di=ad(),ih=innAt(di),rc=ih?ih.p:aref();return{L:nearFrom(rc,SKR),ref:ih?hn(ih):(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan")}}
+/* v50: jarak di Sekitar bisa dihitung dari posisi GPS. Penyusunan itinerary tidak memakai pilihan ini. */
+var SKF="base";
+function nearList(){if(SKF=="me")return{L:S.gp?nearFrom(S.gp,SKR):[],ref:"posisi saya"+(S.gp&&S.acc?" (±"+S.acc+" m)":""),me:true};var di=ad(),ih=innAt(di),rc=ih?ih.p:aref();return{L:nearFrom(rc,SKR),ref:ih?hn(ih):(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan")}}
+function skfCtl(){var m=SKF=="me";return'<div class="fl seg" style="margin:6px 0"><button class="'+(m?"":"on")+'" data-skf="base" aria-pressed="'+!m+'">Dari basecamp</button><button class="'+(m?"on":"")+'" data-skf="me" aria-pressed="'+m+'">Dari posisi saya</button></div>'+(m&&geoMsg?'<p class="mut">'+esc(geoMsg)+(S.gp?" Memakai posisi terakhir.":"")+"</p>":"")}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-skf]");if(!b)return;SKF=b.getAttribute("data-skf");if(SKF=="me"&&(!S.gp||Date.now()-(S.gt||0)>6e4))gps();else R()});
 function rainy(di){var w=wday(di);return!!(w&&w.pp>=50)}
 function catSel(id,dc,L,cur){var n={},ex=[];L.forEach(function(x){n[x.p[4]]=(n[x.p[4]]||0)+1;if(FC.indexOf(x.p[4])<0&&ex.indexOf(x.p[4])<0)ex.push(x.p[4])});var cs=FC.concat(ex.sort());if(cur!="semua"&&cs.indexOf(cur)<0)cs.push(cur);
 return'<select id="'+id+'" data-c="'+dc+'" aria-label="Filter kategori"><option value="semua">Semua kategori ('+L.length+")</option>"+cs.map(function(c){return'<option value="'+esc(c)+'"'+(c==cur?" selected":"")+">"+esc(catLbl(c))+" ("+(n[c]||0)+")</option>"}).join("")+"</select>"}
@@ -922,9 +926,10 @@ function bnote(){if(B.length)return"";return'<div class="warn">Data singgah (kaf
 function pcard(x,btn,rain){var b=x.p,km=x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1).replace(".",",")+" km";
 return'<div class="scard"><div class="row" style="margin-bottom:4px"><span class="chip">'+esc(catLbl(b[4]))+"</span>"+(x.sg?'<span class="chip sg">Singgah</span>':"")+(x.nd!=null&&x.nd!==undefined&&CLD!=null?'<span class="chip">Dekat '+DAYN[x.nd]+"</span>":"")+(rain&&outd(b)?'<span class="chip op">Terbuka</span>':"")+'<b class="sp" style="text-align:right;color:var(--sea);font-size:15px">'+km+'</b></div><b class="snm">'+b[0]+'</b><div class="mut">'+(b[1]||"")+", "+b[5]+' mnt</div><div class="row" style="justify-content:flex-end;margin-top:8px">'+btn+"</div></div>"}
 function cardList(L,kc,rad,mk,rain){var F=L.filter(function(x){return kc=="semua"||x.p[4]==kc});if(CLD!=null){F.forEach(function(x){x.nd=x.sg?null:dayNear(x.p,CLD)});F=F.filter(function(x){return x.nd==null}).concat(F.filter(function(x){return x.nd!=null}))}var sh=F.slice(0,40),h=sh.length?'<p class="mut">'+F.length+" tempat</p>":'<p class="mut">Tidak ada tempat'+(kc!="semua"?" untuk kategori ini":"")+" dalam "+rl(rad)+". Geser radius ke kanan.</p>";sh.forEach(function(x,i){h+=pcard(x,mk(x,i),rain)});if(F.length>40)h+='<p class="mut">Menampilkan 40 terdekat. Pilih kategori atau kecilkan radius.</p>';return{h:h,F:F}}
-function sekitar(){var di=ad();CLD=di;var nl=nearList(),rain=rainy(di),h='<div class="row" style="margin:2px 0 6px"><h1 class="sp" style="margin:0;font-size:22px">'+IC2.sp+" Sekitar</h1>"+catSel("skc","skat",nl.L,SKC)+"</div>"+dayTabs(0)+'<p class="mut" style="margin:4px 0 6px">Terdekat dari '+esc(nl.ref)+". Tambah ke "+DAYN[di]+"."+(rain?" Hari ini diperkirakan hujan, tempat bertanda Terbuka ada di luar ruangan.":"")+"</p>"+radCtl(SKR,"srs")+bnote();
+function sekitar(){var di=ad();CLD=di;var nl=nearList(),rain=rainy(di),h='<div class="row" style="margin:2px 0 6px"><h1 class="sp" style="margin:0;font-size:22px">'+IC2.sp+" Sekitar</h1>"+catSel("skc","skat",nl.L,SKC)+"</div>"+dayTabs(0)+skfCtl()+'<p class="mut" style="margin:4px 0 6px">Terdekat dari '+esc(nl.ref)+". Tambah ke "+DAYN[di]+"."+(rain?" Hari ini diperkirakan hujan, tempat bertanda Terbuka ada di luar ruangan.":"")+"</p>"+radCtl(SKR,"srs")+bnote();
 if(!P.length&&!B.length)h+='<div class="warn">Belum ada data tempat di perangkat ini. Unduh area di bagian bawah halaman ini.</div>';
-var c=cardList(nl.L,SKC,SKR,function(x,i){return'<button class="pri" style="flex:none" data-a="sadd" data-i="'+i+'">+ Tambah</button>'},rain);SK=c.F.slice(0,40);h+=c.h;
+if(nl.me&&!S.gp){SK=[];h+='<div class="warn">Posisi GPS belum ada. Ketuk "Dari posisi saya" lagi dan izinkan akses lokasi.</div>'}
+var c=nl.me&&!S.gp?{h:"",F:[]}:cardList(nl.L,SKC,SKR,function(x,i){return'<button class="pri" style="flex:none" data-a="sadd" data-i="'+i+'">+ Tambah</button>'},rain);SK=c.F.slice(0,40);h+=c.h;
 h+=secBtn("area","Data area (unduh untuk offline)",area)+secBtn("info","Info lokal dan cuaca",info);return h}
 function addBody(o){CLD=o.day?o.td:null;var kc=o.kc||"semua",lx=o.day?lastp(o.td):null,ih=o.day?innAt(o.td):null,rc=o.ctr||(lx?[lx[2],lx[3]]:ih?ih.p:aref()),rad=snap(o.rad>0?o.rad:10),L=nearFrom(rc,rad),rain=o.day?rainy(o.td):false;
 var h='<p class="mut">Dekat '+(o.ctr?esc(o.cn):lx?lx[0]+" (tempat terakhir)":ih?esc(hn(ih))+" (penginapan)":(S.mode=="gps"&&S.gp?"posisi GPS Anda":S.cp?"titik kustom":"pusat perjalanan"))+(o.ctr?' <button class="lnk" data-a="bx2">kembali ke lokasi saya</button>':"")+"</p>"+dlOffer();
